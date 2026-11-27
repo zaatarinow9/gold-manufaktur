@@ -33,7 +33,10 @@ export function HeroSection({ imageUrl, visualProduct }: HeroSectionProps) {
           <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background via-background/10 to-transparent lg:bg-linear-to-r lg:from-background lg:via-background/5 lg:to-transparent rtl:lg:bg-linear-to-l" />
         </div>
 
-        <div className="relative z-10 order-2 -mt-16 flex items-center px-4 pb-14 sm:px-6 lg:order-1 lg:mt-0 lg:py-20 lg:pe-12 lg:ps-[max(2.5rem,calc((100vw_-_78rem)/2))]">
+        {/* On wide screens the text side overlaps the photo by a few pixels so
+            the photo's edge (at a fractional position, and scaled while it
+            settles) never shows as a flickering light line. */}
+        <div className="relative z-10 order-2 -mt-16 flex items-center px-4 pb-14 sm:px-6 lg:order-1 lg:-me-1 lg:mt-0 lg:bg-background lg:py-20 lg:pe-12 lg:ps-[max(2.5rem,calc((100vw_-_78rem)/2))]">
           <div className="hero-reveal max-w-[36rem]">
             <p className="eyebrow">{t("title")}</p>
             {/* The company name is the headline, always in its Latin form. */}
