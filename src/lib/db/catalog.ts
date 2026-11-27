@@ -4,7 +4,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { parseOptionValues } from "@/lib/catalog/optionValues";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { resolveSupportsNameCustomization } from "@/lib/catalog/nameCustomization";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabasePublicClient } from "@/lib/supabase/public";
 import type { TableRow } from "@/lib/supabase/types";
 import type {
   CatalogCategory,
@@ -160,7 +160,7 @@ async function fetchActiveCategories(
   locale: AppLocale,
   slug?: string
 ): Promise<CatalogCategory[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   const capabilities = await getPublicCatalogSchemaCapabilities();
   let query = supabase
     .from("categories")
@@ -206,7 +206,7 @@ async function loadPublicOptionGroups(
     return new Map();
   }
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   const capabilities = await getPublicCatalogSchemaCapabilities();
   let groupQuery = supabase
     .from("option_groups")
@@ -291,7 +291,7 @@ async function hydratePublicProducts(
     return [];
   }
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   const capabilities = await getPublicCatalogSchemaCapabilities();
   const categoryIds = [
     ...new Set(products.map((product) => product.category_id).filter(Boolean)),
@@ -380,7 +380,7 @@ export async function getProductImages(productIds: string[]) {
     return {} as Record<string, string[]>;
   }
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   const { data, error } = await supabase
     .from("product_images")
     .select("product_id, image_url, sort_order")
@@ -420,7 +420,7 @@ export async function getPublicProducts(
   locale: AppLocale,
   filters: PublicProductFilters = {}
 ): Promise<CatalogProduct[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   const capabilities = await getPublicCatalogSchemaCapabilities();
   const categoryIds = filters.categorySlug
     ? (await fetchActiveCategories(locale, filters.categorySlug)).map(

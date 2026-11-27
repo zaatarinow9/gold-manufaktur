@@ -1,26 +1,12 @@
-import { getLocale } from "next-intl/server";
-
 import "./globals.css";
 
-export default async function RootLayout({
+// The <html> and <body> tags are rendered by app/[locale]/layout.tsx, which
+// knows the locale from the URL. Reading it here (via request headers) would
+// force every page of the site to render on demand instead of being cached.
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getLocale();
-  const isArabic = locale === "ar";
-  const direction = isArabic ? "rtl" : "ltr";
-  const bodyClassName = "relative bg-background text-foreground antialiased";
-
-  return (
-    <html
-      lang={locale}
-      dir={direction}
-      data-locale={locale}
-      data-dir={direction}
-      data-scroll-behavior="smooth"
-    >
-      <body className={bodyClassName}>{children}</body>
-    </html>
-  );
+  return children;
 }

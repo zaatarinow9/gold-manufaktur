@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 
@@ -20,7 +22,9 @@ export async function generateMetadata({
   return createPageMetadata(await resolveLocale(params), "privacy");
 }
 
-export default function PrivacyPage() {
+export default function PrivacyPage({ params }: PageProps) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
   const t = useTranslations("Privacy");
 
   return (

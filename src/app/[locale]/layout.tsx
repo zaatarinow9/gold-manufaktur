@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 
 import { LocaleDocumentSync } from "@/components/site/LocaleDocumentSync";
 import { NavigationProgress } from "@/components/shared/NavigationProgress";
@@ -17,6 +17,25 @@ type LocaleLayoutProps = {
 };
 
 export const dynamicParams = false;
+
+/**
+ * Only the texts the public site's client components need are sent to the
+ * browser. The dashboard texts (Admin, StaffEmail) make up most of each
+ * language file and are provided by the admin layout instead.
+ */
+const publicNamespaces = ["Nav", "Footer", "Home", "Shop", "Contact", "Tracking", "Promo", "Common"] as const;
+
+function pickPublicMessages(messages: Awaited<ReturnType<typeof getMessages>>) {
+  const source = messages as Record<string, unknown>;
+  const picked: Record<string, unknown> = {};
+  for (const namespace of publicNamespaces) {
+    if (namespace in source) picked[namespace] = source[namespace];
+  }
+  const admin = source.Admin as Record<string, unknown> | undefined;
+  // NavigationProgress (shown on every page) uses Admin.loading.
+  if (admin?.loading) picked.Admin = { loading: admin.loading };
+  return picked;
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -37,9 +56,18 @@ export default async function LocaleLayout({
   const direction = getDirection(locale);
 
   setRequestLocale(locale);
+  const messages = await getMessages();
 
   return (
-    <NextIntlClientProvider>
+    <html
+      lang={locale}
+      dir={direction}
+      data-locale={locale}
+      data-dir={direction}
+      data-scroll-behavior="smooth"
+    >
+      <body className="relative bg-background text-foreground antialiased">
+    <NextIntlClientProvider messages={pickPublicMessages(messages)}>
       <LocaleDocumentSync locale={locale} direction={direction} />
       <NavigationProgress />
       <div
@@ -53,5 +81,7 @@ export default async function LocaleLayout({
         </LocaleChrome>
       </div>
     </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

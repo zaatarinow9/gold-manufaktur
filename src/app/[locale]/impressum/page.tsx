@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 
@@ -20,7 +22,9 @@ export async function generateMetadata({
   return createPageMetadata(await resolveLocale(params), "impressum");
 }
 
-export default function ImpressumPage() {
+export default function ImpressumPage({ params }: PageProps) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
   const t = useTranslations("Impressum");
   const sections = (t.raw("sections") as LegalSection[]).map((section) => ({
     paragraphs: Array.isArray(section.lines) ? section.lines : [section.lines],
