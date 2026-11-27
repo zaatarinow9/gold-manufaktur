@@ -34,7 +34,7 @@ export default async function ShopPage({ params }: PageProps) {
     <>
       <PageHeader title={t("title")} description={t("subtitle")} imageUrl={visualSettings.shopHeroImageUrl} />
       <ProductGrid
-        categories={categories}
+        categories={categories.filter((category) => products.some((product) => product.categoryId === category.id))}
         products={products}
       />
     </>
