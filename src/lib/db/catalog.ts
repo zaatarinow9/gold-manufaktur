@@ -517,8 +517,19 @@ export async function getHomepageCatalog(
     .sort((left, right) => (Date.parse(right.createdAt) || 0) - (Date.parse(left.createdAt) || 0))
     .slice(0, 8);
 
-  // The home page lists every category as a compact index.
-  return { categories, featuredProducts, latestProducts };
+  // Only categories that actually have pieces are listed, each with the photo
+  // of its first piece, so the index never leads to an empty page.
+  const firstImageByCategory = new Map<string, string>();
+  for (const product of products) {
+    if (product.categoryId && product.imageUrl && !firstImageByCategory.has(product.categoryId)) {
+      firstImageByCategory.set(product.categoryId, product.imageUrl);
+    }
+  }
+  const stockedCategories = categories
+    .filter((category) => firstImageByCategory.has(category.id))
+    .map((category) => ({ ...category, imageUrl: firstImageByCategory.get(category.id) ?? category.imageUrl }));
+
+  return { categories: stockedCategories, featuredProducts, latestProducts };
 }
 
 export async function getPublicProductByIdOrSlug(
