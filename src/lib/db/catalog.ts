@@ -81,6 +81,7 @@ function getLocalizedValue<
     row[`${prefix}_en`],
     row[`${prefix}_fr`],
     row[`${prefix}_tr`],
+    row[`${prefix}_ku`],
     row[`${prefix}_ar`],
   ];
 

@@ -73,7 +73,7 @@ const selectedOptionSchema = z.object({
   value: selectedOptionValueSchema,
 });
 
-const localeSchema = z.enum(["de", "ar", "en", "fr", "tr"]);
+const localeSchema = z.enum(["de", "ar", "en", "fr", "tr", "ku"]);
 const optionalUuidSchema = z.preprocess(
   normalizeOptionalUuid,
   z.string().uuid().nullable()
@@ -789,6 +789,10 @@ function getTrackingStatusNote(
       return "Siparişiniz alındı. Durum yakında güncellenecek.";
     }
 
+    if (locale === "ku") {
+      return "Siparîşa we gihîşt. Rewş di demeke nêzîk de dê were nûkirin.";
+    }
+
     return "We received your order. The status will be updated soon.";
   }
 
@@ -810,6 +814,10 @@ function getTrackingStatusNote(
         return "Siparişiniz şu anda atölyede.";
       }
 
+      if (locale === "ku") {
+        return "Siparîşa we niha li atolyeyê ye.";
+      }
+
       return "Your order is now in the workshop.";
     case "shipping":
       if (locale === "ar") {
@@ -828,6 +836,10 @@ function getTrackingStatusNote(
         return "Siparişiniz şu anda kargoya veriliyor.";
       }
 
+      if (locale === "ku") {
+        return "Siparîşa we niha tê şandin.";
+      }
+
       return "Your order is being shipped.";
     case "ready_for_pickup":
       if (locale === "ar") {
@@ -844,6 +856,10 @@ function getTrackingStatusNote(
 
       if (locale === "tr") {
         return "Siparişiniz teslim almaya hazır.";
+      }
+
+      if (locale === "ku") {
+        return "Siparîşa we ji bo wergirtinê amade ye.";
       }
 
       return "Your order is ready for pickup.";

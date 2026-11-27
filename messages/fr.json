@@ -86,7 +86,7 @@
           "label": "Catégories"
         },
         {
-          "value": "5",
+          "value": "6",
           "label": "Langues"
         },
         {
@@ -142,6 +142,116 @@
       "teamLabel": "Notre approche",
       "story": "De la première question à la remise du bijou, vous traitez directement avec nous, sans intermédiaire.",
       "locationLabel": "Sur place"
+    },
+    "goldGuide": {
+      "eyebrow": "Guide de l’or",
+      "title": "Or, carats et titres – expliqués simplement",
+      "intro": "Chaque bijou en or véritable porte un petit chiffre : le poinçon de titre. Il indique la quantité d’or pur que contient la pièce. Découvrez ici ce que signifient les titres courants, à quoi chacun sert – et comment l’or accompagne l’humanité depuis plus de 6 000 ans.",
+      "fineness": {
+        "title": "Que signifie le chiffre ?",
+        "description": "Le poinçon indique la part d’or pur en millièmes : 750 signifie que 750 parties sur 1 000 sont de l’or pur, le reste étant de l’argent, du cuivre ou du palladium. Le carat mesure la même part en 24es – 24 carats, c’est l’or pur.",
+        "formulaLabel": "Du poinçon au carat",
+        "formula": "750 ÷ 1000 × 24 = 18 K",
+        "formulaNote": "Des chiffres comme 725 ou 700 ne sont pas des titres usuels. Cherchez l’un des poinçons indiqués ici – le plus souvent à l’intérieur d’une bague ou sur le fermoir d’une chaîne.",
+        "purityLabel": "{value} pour cent d’or pur",
+        "items": [
+          {
+            "hallmark": "999",
+            "karat": "24 K",
+            "title": "Or fin",
+            "tag": "Investissement",
+            "note": "De l’or presque pur. Très tendre et d’un jaune intense, il sert surtout aux lingots et aux pièces d’investissement plutôt qu’aux bijoux."
+          },
+          {
+            "hallmark": "916",
+            "karat": "22 K",
+            "title": "L’or des monnaies",
+            "note": "Riche en couleur et en valeur. Le titre classique du Souverain et du Krugerrand, très porté en bijouterie en Inde et dans le Golfe."
+          },
+          {
+            "hallmark": "875",
+            "karat": "21 K",
+            "title": "Le classique oriental",
+            "tag": "Notre spécialité",
+            "note": "L’or traditionnel du Moyen-Orient : un jaune chaud et profond, mais assez solide pour les parures de mariée, les joncs et les colliers prénom."
+          },
+          {
+            "hallmark": "750",
+            "karat": "18 K",
+            "title": "La haute joaillerie internationale",
+            "note": "La référence mondiale des bijoux de qualité. Idéal pour les bagues serties et les pièces qui doivent rester précieuses toute une vie."
+          },
+          {
+            "hallmark": "585",
+            "karat": "14 K",
+            "title": "Le favori des Allemands",
+            "tag": "Le plus répandu en Allemagne",
+            "note": "Résistant et peu sensible aux rayures, avec une teinte plus claire. Le titre le plus vendu en Allemagne – parfait pour les chaînes et les bagues du quotidien."
+          },
+          {
+            "hallmark": "375",
+            "karat": "9 K",
+            "title": "L’or robuste du quotidien",
+            "note": "Très solide et abordable. Apprécié pour les bijoux d’enfant et les pièces portées tous les jours."
+          },
+          {
+            "hallmark": "333",
+            "karat": "8 K",
+            "title": "Le premier niveau",
+            "note": "Le titre le plus bas pouvant être vendu comme or en Allemagne. Dur et bon marché, d’une couleur plus pâle."
+          }
+        ]
+      },
+      "history": {
+        "title": "Plus de 6 000 ans d’or",
+        "description": "Aucun métal ne fascine les hommes depuis si longtemps. Quelques étapes jusqu’aux bijoux que nous créons aujourd’hui.",
+        "items": [
+          {
+            "era": "vers 4500 av. J.-C.",
+            "title": "Le premier trésor d’or",
+            "text": "Dans la nécropole de Varna, au bord de la mer Noire en actuelle Bulgarie, repose le plus ancien or travaillé découvert à ce jour."
+          },
+          {
+            "era": "vers 1323 av. J.-C.",
+            "title": "L’or des pharaons",
+            "text": "Pour les Égyptiens, l’or était la chair des dieux. Le masque funéraire de Toutânkhamon à lui seul en contient plus de dix kilos."
+          },
+          {
+            "era": "vers 600 av. J.-C.",
+            "title": "Les premières pièces",
+            "text": "En Lydie, à l’ouest de l’actuelle Turquie, on frappa les premières pièces – l’or devint monnaie."
+          },
+          {
+            "era": "696 apr. J.-C.",
+            "title": "Le dinar d’or",
+            "text": "Le calife Abd al-Malik fit frapper le dinar d’or à Damas. Pendant des siècles, on lui fit confiance de l’Andalousie à la Perse."
+          },
+          {
+            "era": "1884",
+            "title": "Le titre en Allemagne",
+            "text": "Une loi allemande fixa la teneur en or en millièmes. Les chiffres poinçonnés – 333, 585, 750 – sont toujours en usage."
+          }
+        ]
+      },
+      "colours": {
+        "title": "Jaune, rose ou blanc ?",
+        "description": "L’or pur est trop tendre pour des bijoux portés au quotidien. On l’allie donc à d’autres métaux – ce sont eux qui donnent la couleur, le titre reste le même.",
+        "items": [
+          {
+            "name": "Or jaune",
+            "alloy": "De l’or avec argent et cuivre en équilibre – la teinte chaude classique."
+          },
+          {
+            "name": "Or rose",
+            "alloy": "Une part plus élevée de cuivre donne ce doux reflet rosé."
+          },
+          {
+            "name": "Or blanc",
+            "alloy": "Allié au palladium ou à l’argent et souvent rhodié pour un éclat clair et argenté."
+          }
+        ]
+      },
+      "footnote": "Chaque pièce GoldHelwah porte son poinçon de titre. Sur demande, nous vous montrons le poinçon et vous conseillons le titre qui convient le mieux à votre bijou."
     },
     "trust": {
       "eyebrow": "Pourquoi GoldHelwah GmbH",

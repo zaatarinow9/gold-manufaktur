@@ -22,7 +22,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { TableInsert, TableRow, TableUpdate } from "@/lib/supabase/types";
 
-const localeKeys = ["de", "ar", "en", "fr", "tr"] as const;
+const localeKeys = ["de", "ar", "en", "fr", "tr", "ku"] as const;
 
 type LocaleKey = (typeof localeKeys)[number];
 
@@ -131,6 +131,7 @@ const localizedRequiredSchema = z
     en: createOptionalTextSchema(255),
     fr: createOptionalTextSchema(255),
     tr: createOptionalTextSchema(255),
+    ku: createOptionalTextSchema(255),
   })
   .superRefine((value, context) => {
     if (!Object.values(value).some((text) => text.trim().length > 0)) {
@@ -144,6 +145,7 @@ const localizedOptionalSchema = z.object({
   en: createOptionalTextSchema(),
   fr: createOptionalTextSchema(),
   tr: createOptionalTextSchema(),
+  ku: createOptionalTextSchema(),
 });
 
 const slugSchema = z
@@ -176,6 +178,7 @@ const optionValueSchema = z.object({
       en: z.string().trim().max(255).optional(),
       fr: z.string().trim().max(255).optional(),
       tr: z.string().trim().max(255).optional(),
+      ku: z.string().trim().max(255).optional(),
     })
     .optional(),
   value: z.string().trim().min(1).max(255),
@@ -286,6 +289,7 @@ function emptyLocalizedText() {
     de: "",
     en: "",
     fr: "",
+    ku: "",
     tr: "",
   } satisfies LocalizedText;
 }
@@ -301,6 +305,7 @@ function normalizeLocalizedText(fields: LocalizedText) {
     en: fields.en.trim(),
     fr: fields.fr.trim(),
     tr: fields.tr.trim(),
+    ku: fields.ku.trim(),
   } satisfies LocalizedText;
 }
 
@@ -372,7 +377,7 @@ function buildFallbackSlugFromLocalizedText(
   fields: LocalizedText,
   fallbackPrefix: string
 ) {
-  const candidates = [fields.de, fields.en, fields.fr, fields.tr, fields.ar];
+  const candidates = [fields.de, fields.en, fields.fr, fields.tr, fields.ku, fields.ar];
 
   for (const candidate of candidates) {
     const normalized = normalizeSlugValue(candidate);
@@ -485,7 +490,7 @@ function resolveLocalizedText(
   fields: LocalizedText,
   locale: AppLocale
 ) {
-  const candidates = [fields[locale], fields.de, fields.ar, fields.en, fields.fr, fields.tr];
+  const candidates = [fields[locale], fields.de, fields.ar, fields.en, fields.fr, fields.tr, fields.ku];
   return candidates.find((value) => value?.trim())?.trim() ?? "";
 }
 
@@ -516,6 +521,7 @@ function toCategoryInsert(input: CategoryInput | CategoryUpdateInput) {
     description_en: nullableText(description.en),
     description_fr: nullableText(description.fr),
     description_tr: nullableText(description.tr),
+    description_ku: nullableText(description.ku),
     image_url: nullableText(input.imageUrl.trim()),
     is_active: input.isActive,
     name_ar: name.ar,
@@ -523,6 +529,7 @@ function toCategoryInsert(input: CategoryInput | CategoryUpdateInput) {
     name_en: nullableText(name.en),
     name_fr: nullableText(name.fr),
     name_tr: nullableText(name.tr),
+    name_ku: nullableText(name.ku),
     slug: input.slug,
     sort_order: input.sortOrder,
     supports_name_customization: input.supportsNameCustomization,
@@ -544,6 +551,7 @@ function toProductInsert(input: ProductInput | ProductUpdateInput) {
     description_en: nullableText(description.en),
     description_fr: nullableText(description.fr),
     description_tr: nullableText(description.tr),
+    description_ku: nullableText(description.ku),
     is_active: input.isActive,
     is_featured: input.isFeatured,
     name_ar: name.ar,
@@ -551,6 +559,7 @@ function toProductInsert(input: ProductInput | ProductUpdateInput) {
     name_en: nullableText(name.en),
     name_fr: nullableText(name.fr),
     name_tr: nullableText(name.tr),
+    name_ku: nullableText(name.ku),
     option_group_id: input.optionGroupId,
     sku: input.sku,
     slug: input.slug,
@@ -636,6 +645,7 @@ function toOptionGroupInsert(input: OptionGroupInput) {
     name_en: nullableText(name.en),
     name_fr: nullableText(name.fr),
     name_tr: nullableText(name.tr),
+    name_ku: nullableText(name.ku),
     sort_order: input.sortOrder,
   } satisfies TableInsert<"option_groups">;
 }
@@ -671,16 +681,19 @@ function toOptionInsert(input: OptionInput | OptionUpdateInput) {
     label_en: nullableText(label.en),
     label_fr: nullableText(label.fr),
     label_tr: nullableText(label.tr),
+    label_ku: nullableText(label.ku),
     help_text_ar: nullableText(helpText.ar),
     help_text_de: nullableText(helpText.de),
     help_text_en: nullableText(helpText.en),
     help_text_fr: nullableText(helpText.fr),
     help_text_tr: nullableText(helpText.tr),
+    help_text_ku: nullableText(helpText.ku),
     placeholder_ar: nullableText(placeholder.ar),
     placeholder_de: nullableText(placeholder.de),
     placeholder_en: nullableText(placeholder.en),
     placeholder_fr: nullableText(placeholder.fr),
     placeholder_tr: nullableText(placeholder.tr),
+    placeholder_ku: nullableText(placeholder.ku),
     sort_order: input.sortOrder,
     type: input.type,
     values_json: values,

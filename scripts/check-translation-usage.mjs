@@ -12,7 +12,7 @@ import path from "node:path";
 import ts from "typescript";
 
 const root = process.cwd();
-const locales = ["de", "ar", "en", "fr", "tr"];
+const locales = ["de", "ar", "en", "fr", "tr", "ku"];
 const messages = Object.fromEntries(
   await Promise.all(
     locales.map(async (locale) => [
@@ -21,6 +21,18 @@ const messages = Object.fromEntries(
     ])
   )
 );
+
+// Kurdish only covers the public site; like src/i18n/request.ts, fill the rest from German.
+const mergeMessages = (base, override) =>
+  Object.fromEntries(
+    [...new Set([...Object.keys(base), ...Object.keys(override)])].map((key) => {
+      const a = base[key];
+      const b = override[key];
+      const bothObjects = [a, b].every((value) => value && typeof value === "object" && !Array.isArray(value));
+      return [key, bothObjects ? mergeMessages(a, b) : b ?? a];
+    })
+  );
+messages.ku = mergeMessages(messages.de, messages.ku);
 
 const lookup = (obj, dotted) =>
   dotted.split(".").reduce((node, part) => (node && typeof node === "object" ? node[part] : undefined), obj);

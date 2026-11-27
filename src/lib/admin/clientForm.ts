@@ -17,6 +17,10 @@ export function getRequiredFieldBadge(locale: string) {
     return "Zorunlu";
   }
 
+  if (locale === "ku") {
+    return "Pêwîst";
+  }
+
   return "Required";
 }
 

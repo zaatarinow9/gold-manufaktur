@@ -134,10 +134,10 @@ export type PublicVisualSettings = {
   staticImages: StaticSiteImageMap;
 };
 
-const promoLocales = ["de", "ar", "en", "fr", "tr"] as const satisfies readonly AppLocale[];
+const promoLocales = ["de", "ar", "en", "fr", "tr", "ku"] as const satisfies readonly AppLocale[];
 
 export function emptyPromoText(): PromoText {
-  return { ar: "", de: "", en: "", fr: "", tr: "" };
+  return { ar: "", de: "", en: "", fr: "", ku: "", tr: "" };
 }
 
 const emptyPromoPopup: PublicPromoPopup = {

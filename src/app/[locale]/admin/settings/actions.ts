@@ -58,6 +58,7 @@ const promoTextSchema = z.object({
   en: z.string().trim().max(1200),
   fr: z.string().trim().max(1200),
   tr: z.string().trim().max(1200),
+  ku: z.string().trim().max(1200),
 });
 const publicVisualSettingsSchema = z.object({
   promoPopup: z.object({

@@ -50,10 +50,10 @@ function createCategoryForm(
   if (!category) {
     return {
       accent: "",
-      description: { ar: "", de: "", en: "", fr: "", tr: "" },
+      description: { ar: "", de: "", en: "", fr: "", ku: "", tr: "" },
       imageUrl: "",
       isActive: true,
-      name: { ar: "", de: "", en: "", fr: "", tr: "" },
+      name: { ar: "", de: "", en: "", fr: "", ku: "", tr: "" },
       slug: "",
       sortOrder: nextSortOrder,
       supportsNameCustomization: false,

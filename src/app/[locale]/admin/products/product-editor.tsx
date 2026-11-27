@@ -38,7 +38,7 @@ type ProductFormState = {
 const advancedFields = ["sku", "slug", "sortOrder", "tags"];
 
 function emptyLocalized(): LocalizedText {
-  return { ar: "", de: "", en: "", fr: "", tr: "" };
+  return { ar: "", de: "", en: "", fr: "", ku: "", tr: "" };
 }
 
 export function createProductForm(

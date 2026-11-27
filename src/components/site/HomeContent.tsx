@@ -2,6 +2,7 @@ import { AboutSection } from "@/components/site/AboutSection";
 import { CustomNameFeature } from "@/components/site/CustomNameFeature";
 import { FeaturedCategories } from "@/components/site/FeaturedCategories";
 import { FeaturedProducts } from "@/components/site/FeaturedProducts";
+import { GoldGuideSection } from "@/components/site/GoldGuideSection";
 import { HeroSection } from "@/components/site/HeroSection";
 import { TrustSection } from "@/components/site/TrustSection";
 import { VisitSection } from "@/components/site/VisitSection";
@@ -43,6 +44,7 @@ export function HomeContent({ categories, featuredProducts, heroImageUrl, latest
       <FeaturedProducts products={showcase} />
       <CustomNameFeature categorySlug={customNameCategory?.slug} imageUrl={customNameImage} />
       <AboutSection />
+      <GoldGuideSection />
       <VisitSection />
     </>
   );
