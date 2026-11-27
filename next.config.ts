@@ -57,6 +57,9 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Optimised product images are kept for a day instead of re-encoding them
+    // whenever the storage cache header (1 hour) runs out.
+    minimumCacheTTL: 86400,
     remotePatterns,
   },
   poweredByHeader: false,

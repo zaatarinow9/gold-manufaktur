@@ -86,7 +86,7 @@
           "label": "Categories"
         },
         {
-          "value": "5",
+          "value": "6",
           "label": "Languages"
         },
         {
@@ -142,6 +142,116 @@
       "teamLabel": "Our approach",
       "story": "From the first question to the moment you receive your piece, you deal with us directly – no middlemen.",
       "locationLabel": "On site"
+    },
+    "goldGuide": {
+      "eyebrow": "Gold guide",
+      "title": "Gold, karats and hallmarks – simply explained",
+      "intro": "Every piece of real gold carries a small number: the hallmark. It tells you how much pure gold the piece contains. Here you’ll find what the common finenesses mean, what each one is used for – and how gold has accompanied people for more than 6,000 years.",
+      "fineness": {
+        "title": "What does the number mean?",
+        "description": "The hallmark gives the share of pure gold in thousandths: 750 means that 750 of 1,000 parts are pure gold, the rest is silver, copper or palladium. Karat measures the same share in 24ths – 24 karat is pure gold.",
+        "formulaLabel": "From hallmark to karat",
+        "formula": "750 ÷ 1000 × 24 = 18 K",
+        "formulaNote": "Numbers such as 725 or 700 are not standard hallmarks. Look for one of the stamps listed here – usually inside a ring or on the clasp of a chain.",
+        "purityLabel": "{value} percent pure gold",
+        "items": [
+          {
+            "hallmark": "999",
+            "karat": "24 K",
+            "title": "Fine gold",
+            "tag": "Investment",
+            "note": "Almost pure gold. Very soft and intensely yellow, which is why it is used for bars and investment coins rather than jewellery."
+          },
+          {
+            "hallmark": "916",
+            "karat": "22 K",
+            "title": "Traditional coin gold",
+            "note": "Rich in colour and value. The classic for sovereigns and Krugerrands, and widely worn as jewellery in India and the Gulf."
+          },
+          {
+            "hallmark": "875",
+            "karat": "21 K",
+            "title": "The Oriental classic",
+            "tag": "Our speciality",
+            "note": "The traditional gold of the Middle East: a warm, deep yellow that is still sturdy enough for bridal sets, bangles and name necklaces."
+          },
+          {
+            "hallmark": "750",
+            "karat": "18 K",
+            "title": "International fine jewellery",
+            "note": "The worldwide standard of fine jewellery. Ideal for rings set with stones and pieces that should look precious for a lifetime."
+          },
+          {
+            "hallmark": "585",
+            "karat": "14 K",
+            "title": "Germany’s favourite",
+            "tag": "Most popular in Germany",
+            "note": "Hard-wearing and scratch-resistant with a lighter tone. The best-selling fineness in Germany – perfect for chains and everyday rings."
+          },
+          {
+            "hallmark": "375",
+            "karat": "9 K",
+            "title": "Robust everyday gold",
+            "note": "Very durable and affordable. Popular for children’s jewellery and pieces that are worn every day."
+          },
+          {
+            "hallmark": "333",
+            "karat": "8 K",
+            "title": "The entry level",
+            "note": "The lowest fineness that may be sold as gold in Germany. Hard and inexpensive, with a paler colour."
+          }
+        ]
+      },
+      "history": {
+        "title": "More than 6,000 years of gold",
+        "description": "No metal has fascinated people for as long. A few milestones on the way to the jewellery we make today.",
+        "items": [
+          {
+            "era": "c. 4500 BC",
+            "title": "The first gold treasure",
+            "text": "In the necropolis of Varna on the Black Sea, in today’s Bulgaria, lies the oldest worked gold found so far."
+          },
+          {
+            "era": "c. 1323 BC",
+            "title": "The gold of the pharaohs",
+            "text": "For the Egyptians gold was the flesh of the gods. Tutankhamun’s death mask alone contains more than ten kilograms of it."
+          },
+          {
+            "era": "c. 600 BC",
+            "title": "The first coins",
+            "text": "In Lydia, in the west of today’s Turkey, the first coins were struck – gold became money."
+          },
+          {
+            "era": "696 AD",
+            "title": "The gold dinar",
+            "text": "Caliph Abd al-Malik had the gold dinar minted in Damascus. For centuries it was trusted from Andalusia to Persia."
+          },
+          {
+            "era": "1884",
+            "title": "The hallmark in Germany",
+            "text": "A German law fixed the fineness of gold in thousandths. The stamped numbers – 333, 585, 750 – are still used today."
+          }
+        ]
+      },
+      "colours": {
+        "title": "Yellow, rose or white?",
+        "description": "Pure gold is too soft for jewellery that is worn every day, so it is alloyed with other metals. These decide the colour – the fineness stays the same.",
+        "items": [
+          {
+            "name": "Yellow gold",
+            "alloy": "Gold with silver and copper in balance – the classic warm tone."
+          },
+          {
+            "name": "Rose gold",
+            "alloy": "A higher share of copper gives the soft, reddish glow."
+          },
+          {
+            "name": "White gold",
+            "alloy": "Alloyed with palladium or silver and often rhodium-plated for a bright, silvery look."
+          }
+        ]
+      },
+      "footnote": "Every piece from GoldHelwah carries its hallmark. On request we’ll show you the stamp and explain which fineness suits your piece best."
     },
     "trust": {
       "eyebrow": "Why GoldHelwah GmbH",

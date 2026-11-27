@@ -3,6 +3,9 @@ import path from "node:path";
 
 const messagesDir = path.join(process.cwd(), "messages");
 const referenceLocale = "en";
+// Locales that only translate the public site; src/i18n/request.ts fills the
+// dashboard texts from German.
+const partialLocales = new Map([["ku", new Set(["Admin", "StaffEmail"])]]);
 
 function compare(reference, candidate, locale, prefix = "", issues = []) {
   const referenceType = Array.isArray(reference)
@@ -52,7 +55,12 @@ if (!reference) throw new Error(`Reference locale ${referenceLocale} is missing.
 
 const issues = [];
 for (const [locale, messagesForLocale] of messages) {
-  if (locale !== referenceLocale) compare(reference, messagesForLocale, locale, "", issues);
+  if (locale === referenceLocale) continue;
+  const skipped = partialLocales.get(locale);
+  const scopedReference = skipped
+    ? Object.fromEntries(Object.entries(reference).filter(([namespace]) => !skipped.has(namespace)))
+    : reference;
+  compare(scopedReference, messagesForLocale, locale, "", issues);
 }
 
 if (issues.length > 0) {

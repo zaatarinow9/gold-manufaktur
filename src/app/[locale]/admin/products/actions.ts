@@ -230,11 +230,11 @@ export async function quickCreateCategoryAction(
   if (!trimmed) return { message: t("forms.required"), ok: false };
 
   try {
-    const names = { ar: "", de: "", en: "", fr: "", tr: "" };
+    const names = { ar: "", de: "", en: "", fr: "", ku: "", tr: "" };
     names[locale] = trimmed;
     const row = await createCategory({
       accent: "",
-      description: { ar: "", de: "", en: "", fr: "", tr: "" },
+      description: { ar: "", de: "", en: "", fr: "", ku: "", tr: "" },
       imageUrl: "",
       isActive: true,
       name: names,

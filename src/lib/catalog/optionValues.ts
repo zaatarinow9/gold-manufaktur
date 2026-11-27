@@ -11,7 +11,7 @@ export type OptionValueRecord = {
   value: string;
 };
 
-const localeKeys: AppLocale[] = ["de", "ar", "en", "fr", "tr"];
+const localeKeys: AppLocale[] = ["de", "ar", "en", "fr", "tr", "ku"];
 
 function readLabels(raw: unknown): OptionValueLabels | undefined {
   if (!raw || typeof raw !== "object") {

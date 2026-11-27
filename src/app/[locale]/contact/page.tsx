@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { PageHeader } from "@/components/site/PageHeader";
 import { VisitSection } from "@/components/site/VisitSection";
@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ContactPage({ params, searchParams }: PageProps) {
   const locale = await resolveLocale(params);
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Contact.hero" });
   const { product } = await searchParams;
   const selectedProduct = product ? await getPublicProductByIdOrSlug(locale, product) : null;

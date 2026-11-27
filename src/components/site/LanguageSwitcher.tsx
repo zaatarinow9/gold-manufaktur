@@ -3,7 +3,6 @@
 import clsx from "clsx";
 import { Check, ChevronDown, Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { Link, usePathname } from "@/i18n/navigation";
@@ -20,10 +19,9 @@ export function LanguageSwitcher({ align = "start", className, onNavigate }: Lan
   const t = useTranslations("Nav");
   const locale = useLocale() as AppLocale;
   const pathname = usePathname() || "/";
-  const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
+  const [query, setQuery] = useState<Record<string, string>>({});
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const query = Object.fromEntries(searchParams.entries());
 
   useEffect(() => {
     if (!isOpen) {
@@ -59,7 +57,12 @@ export function LanguageSwitcher({ align = "start", className, onNavigate }: Lan
         aria-haspopup="menu"
         aria-label={t("language")}
         className="language-switcher-trigger inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-strong)] px-3.5 text-sm font-medium text-foreground transition hover:border-gold-soft"
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={() => {
+          // Read the query when the menu opens instead of with useSearchParams,
+          // which would stop the pages from being prerendered and cached.
+          setQuery(Object.fromEntries(new URLSearchParams(window.location.search).entries()));
+          setIsOpen((open) => !open);
+        }}
       >
         <Globe className="h-4 w-4 text-gold-soft" />
         <span>{localeLabels[locale]}</span>

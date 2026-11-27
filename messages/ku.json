@@ -1,0 +1,611 @@
+{
+  "Metadata": {
+    "site": {
+      "brand": "GoldHelwah",
+      "title": "GoldHelwah",
+      "description": "GoldHelwah li Saarbrückenê: setên bûkan, zincîrên navan, zincîr û zêrê veberhênanê bi damxeya 21, 18 û 14 qerat – şêwirmendiya kesane, li gorî daxwaza we tê çêkirin.",
+      "keywords": [
+        "GoldHelwah",
+        "xemlên zêr Saarbrücken",
+        "zêrê 21 qerat",
+        "xemlên bûkan",
+        "zincîra navê ya zêr",
+        "zêrê veberhênanê"
+      ]
+    },
+    "pages": {
+      "home": {
+        "title": "GoldHelwah – xemlên zêr li Saarbrückenê",
+        "description": "Setên bûkan, zincîrên navan, zincîr û zêrê veberhênanê bi 21, 18 û 14 qerat – şêwirmendiya kesane, li gorî daxwaza we tê çêkirin."
+      },
+      "shop": {
+        "title": "Koleksiyon",
+        "description": "Koleksiyona GoldHelwah: set, perçeyên bi nav, zincîr, bazin, gustîlk û ingot. Hûrguliyan bibînin û rasterast bipirsin."
+      },
+      "contact": {
+        "title": "Têkilî",
+        "description": "GoldHelwah, Breite Straße 9, Saarbrücken – telefon, WhatsApp, e-name û forma têkiliyê."
+      },
+      "impressum": {
+        "title": "Agahiyên yasayî",
+        "description": "Agahiyên yasayî yên GoldHelwah GmbH, Saarbrücken."
+      },
+      "privacy": {
+        "title": "Parastina daneyan",
+        "description": "GoldHelwah kîjan daneyan bi kar tîne dema hûn vê malperê bi kar tînin an ji me re dinivîsin."
+      }
+    }
+  },
+  "Nav": {
+    "tagline": "Xemlên zêr ên xweşik",
+    "language": "Zimanê biguherîne",
+    "currentLanguage": "Niha",
+    "openMenu": "Menûyê veke",
+    "closeMenu": "Menûyê bigire",
+    "links": {
+      "home": "Destpêk",
+      "shop": "Koleksiyon",
+      "contact": "Têkilî",
+      "impressum": "Agahiyên yasayî",
+      "privacy": "Parastina daneyan",
+      "agb": "Merc û şert",
+      "tracking": "Şopandina siparîşê"
+    },
+    "call": "Bigere",
+    "legalTitle": "Yasayî"
+  },
+  "Footer": {
+    "description": "Xemlên zêr û zêrê veberhênanê ji Saarbrückenê – şêwirmendiya kesane, li gorî daxwaza we tê çêkirin.",
+    "navigationTitle": "Rûpel",
+    "contactTitle": "Têkilî",
+    "socialTitle": "Me bişopînin",
+    "emailPlaceholder": "info@goldhelwah.de",
+    "legalNote": "Firotina serhêl tune ye: şêwirmendî, siparîş û radestkirin rû bi rû pêk tên.",
+    "rights": "GoldHelwah GmbH. Hemû maf parastî ne.",
+    "socials": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "snapchat": "Snapchat",
+      "whatsapp": "WhatsApp"
+    },
+    "legalTitle": "Yasayî"
+  },
+  "Home": {
+    "hero": {
+      "eyebrow": "GoldHelwah GmbH",
+      "title": "Xemlên zêr ên xweşik",
+      "subtitle": "Zêr, bi baldarî hatiye çêkirin. Ji bo nifşan.",
+      "description": "Setên bûkan, perçeyên bi nav, zêrên pere û ingotên veberhênanê – bi damxeya 21, 18 û 14 qerat. Em bi xwe şîretan li we dikin û her perçeyî li gorî daxwaza we çêdikin.",
+      "primaryCta": "Koleksiyonê bibînin",
+      "secondaryCta": "Şêwirmendiyê bixwazin",
+      "backgroundAlt": "Xemlên zêr ên GoldHelwah",
+      "stats": [
+        {
+          "value": "17",
+          "label": "Kategorî"
+        },
+        {
+          "value": "6",
+          "label": "Ziman"
+        },
+        {
+          "value": "Saarbrücken",
+          "label": "Pêşangeh"
+        }
+      ],
+      "locationLine": "Breite Straße 9, Saarbrücken"
+    },
+    "categories": {
+      "eyebrow": "Kategoriyên bijartî",
+      "title": "Koleksiyon",
+      "description": "Ji zincîreke rojane ya zirav heta seta bûkê û onsa veberhênanê.",
+      "emptyTitle": "Niha tu berhem nayên nîşandan",
+      "emptyText": "Dema koleksiyonên nû di panelê de werin çalakkirin, ew ê bixweber li vir xuya bibin.",
+      "allCta": "Hemû koleksiyon"
+    },
+    "products": {
+      "eyebrow": "Berhemên bijartî",
+      "title": "Perçeyên bijartî",
+      "description": "Her perçeyekî vekin da ku hûrguliyên wê bibînin û rasterast bixwazin.",
+      "sectionCta": "Hemû koleksiyonê bibînin",
+      "cardCta": "Hûrguliyan bibînin",
+      "emptyTitle": "Niha tu berhem nayên nîşandan",
+      "emptyText": "Berheman di panelê de çalak bikin an ji bo bijartineke kesane bi me re têkilî daynin."
+    },
+    "showcase": {
+      "eyebrow": "Ji pêşangehê hatine bijartin",
+      "title": "Perçeyên bijartî bi hûrguliyên zelal",
+      "description": "Li xemlên zêr ên ji koleksiyona me binêrin, bi wêneyên rastîn û hûrguliyên ku dibin alîkar hûn bi bawerî bibijêrin.",
+      "sectionCta": "Li koleksiyonê binêrin",
+      "cardCta": "Hûrguliyan bibînin",
+      "leadCta": "Şêwirmendiyê bixwazin",
+      "emptyTitle": "Niha tu berhem nayên nîşandan",
+      "emptyText": "Dema berhemên nû werin tomarkirin û çalakkirin, ev beş bixweber nû dibe."
+    },
+    "aboutGold": {
+      "eyebrow": "Derbarê zêr",
+      "title": "Zêrê ku dimîne.",
+      "description": "Zêr nirxa xwe diparêze û bîranînan ji nifşekî derbasî nifşê din dike. Ji ber vê yekê em her perçeyî bi baldariya ku heq dike digirin dest – hem di bijartinê de hem jî di çêkirinê de.",
+      "imageAlt": "Hûrguliya xemla zêr ji GoldHelwah GmbH",
+      "points": [
+        "Ayara bi damxe",
+        "Li gorî daxwazê tê çêkirin",
+        "Rû bi rû tê radestkirin"
+      ],
+      "storyLabel": "Derbarê GoldHelwah"
+    },
+    "aboutCompany": {
+      "eyebrow": "Derbarê me",
+      "title": "Derbarê GoldHelwah",
+      "description": "Maleke xemlên zêr li Saarbrückenê, ku zêrkeriya rojhilatî bi hûrbîniya almanî re dike yek. Em siparîşên taybet digirin û her gavê bi xwe dişopînin.",
+      "teamLabel": "Rêbaza me",
+      "story": "Ji pirsa yekem heta dema ku hûn perçeya xwe werdigirin, hûn rasterast bi me re dixebitin – bê navbeynkar.",
+      "locationLabel": "Li cih"
+    },
+    "goldGuide": {
+      "eyebrow": "Rêbera zêr",
+      "title": "Zêr, qerat û damxe – bi hêsanî",
+      "intro": "Her perçeyekî zêrê rastîn hejmareke biçûk li ser xwe hildigire: damxeya ayarê. Ew nîşan dide ka di perçeyê de çiqas zêrê saf heye. Li vir hûn ê fêr bibin ka ayarên naskirî çi wateyê didin, her yek ji bo çi tê bikaranîn – û zêr çawa ji 6.000 salî zêdetir e ku bi mirovan re ye.",
+      "fineness": {
+        "title": "Hejmar çi wateyê dide?",
+        "description": "Damxe para zêrê saf bi hezarî nîşan dide: 750 tê wê wateyê ku 750 ji 1.000 parçeyan zêrê saf in, yên mayî zîv, sifir an palladyûm in. Qerat heman parê ji 24an dipîve – 24 qerat zêrê saf e.",
+        "formulaLabel": "Ji damxeyê ber bi qeratê",
+        "formula": "750 ÷ 1000 × 24 = 18 K",
+        "formulaNote": "Hejmarên wek 725 an 700 ne ayarên standard in. Li yek ji damxeyên ku li vir hatine nivîsîn bigerin – bi gelemperî li hundirê gustîlkê an li ser qilfa zincîrê ye.",
+        "purityLabel": "Ji sedî {value} zêrê saf",
+        "items": [
+          {
+            "hallmark": "999",
+            "karat": "24 K",
+            "title": "Zêrê saf",
+            "tag": "Ji bo veberhênanê",
+            "note": "Zêrê hema hema saf. Pir nerm û zer e, ji ber vê yekê ji bo ingot û zêrên veberhênanê tê bikaranîn, ne ji bo xemlan."
+          },
+          {
+            "hallmark": "916",
+            "karat": "22 K",
+            "title": "Zêrê pereyên kevneşopî",
+            "note": "Di reng û nirxê de dewlemend. Ayara klasîk a Sovereign û Krugerrand e, û li Hindistan û Kendavê wek xemil pir tê bikaranîn."
+          },
+          {
+            "hallmark": "875",
+            "karat": "21 K",
+            "title": "Klasîka Rojhilatê",
+            "tag": "Pisporiya me",
+            "note": "Zêrê kevneşopî yê Rojhilata Navîn: zerekî germ û kûr, lê dîsa jî têra xwe xurt e ji bo setên bûkan, bazinan û zincîrên navan."
+          },
+          {
+            "hallmark": "750",
+            "karat": "18 K",
+            "title": "Xemlên navneteweyî",
+            "note": "Standarda cîhanî ya xemlên bi kalîte. Ji bo gustîlkên bi kevir û perçeyên ku divê heta hetayê bi nirx xuya bikin, îdeal e."
+          },
+          {
+            "hallmark": "585",
+            "karat": "14 K",
+            "title": "Bijareya Almanyayê",
+            "tag": "Li Almanyayê herî bijare",
+            "note": "Xurt û li hember xêzan berxwedêr, bi rengekî vekirîtir. Ayara ku li Almanyayê herî zêde tê firotin – ji bo zincîr û gustîlkên rojane bêkêmasî ye."
+          },
+          {
+            "hallmark": "375",
+            "karat": "9 K",
+            "title": "Zêrê rojane yê xurt",
+            "note": "Pir xurt û bi buhayekî guncav. Ji bo xemlên zarokan û perçeyên ku her roj tên lixwekirin tê hezkirin."
+          },
+          {
+            "hallmark": "333",
+            "karat": "8 K",
+            "title": "Asta destpêkê",
+            "note": "Ayara herî nizm a ku li Almanyayê dikare wek zêr were firotin. Hişk û erzan e, bi rengekî zerbûyî."
+          }
+        ]
+      },
+      "history": {
+        "title": "Zêdetirî 6.000 sal zêr",
+        "description": "Tu metal ewqas dirêj mirov bi xwe ve girê nedaye. Çend rawestgeh li ser rêya xemlên ku em îro çêdikin.",
+        "items": [
+          {
+            "era": "nêzî 4500 B.Z.",
+            "title": "Xezîneya zêr a yekem",
+            "text": "Li goristana Varnayê li perava Deryaya Reş, li Bulgaristana îroyîn, zêrê herî kevn ê hatî xebitandin ku heta niha hatiye dîtin heye."
+          },
+          {
+            "era": "nêzî 1323 B.Z.",
+            "title": "Zêrê fîrewnan",
+            "text": "Ji bo Misriyan zêr goştê xwedayan bû. Tenê maskeya mirinê ya Tûtenxamûn zêdetirî deh kîlo zêr dihewîne."
+          },
+          {
+            "era": "nêzî 600 B.Z.",
+            "title": "Pereyên yekem",
+            "text": "Li Lîdyayê, li rojavayê Tirkiyeya îroyîn, pereyên yekem hatin lêdan – zêr bû pere."
+          },
+          {
+            "era": "696 P.Z.",
+            "title": "Dînarê zêr",
+            "text": "Xelîfe Ebdulmelik dînarê zêr li Şamê da lêdan. Bi sedsalan ji Endulusê heta Farisê baweriya xelkê pê dihat."
+          },
+          {
+            "era": "1884",
+            "title": "Damxeya ayarê li Almanyayê",
+            "text": "Qanûnek a Alman rêjeya zêr bi hezarî diyar kir. Hejmarên damxekirî – 333, 585, 750 – îro jî derbasdar in."
+          }
+        ]
+      },
+      "colours": {
+        "title": "Zer, pembe an spî?",
+        "description": "Zêrê saf ji bo xemlên ku her roj tên lixwekirin pir nerm e. Ji ber vê yekê bi metalên din re tê tevlihevkirin – reng ew diyar dikin, ayar wek xwe dimîne.",
+        "items": [
+          {
+            "name": "Zêrê zer",
+            "alloy": "Zêr bi zîv û sifirê re bi hevsengî – rengê germ ê klasîk."
+          },
+          {
+            "name": "Zêrê pembe",
+            "alloy": "Para sifirê ya bilindtir ronahiya nerm û sorbûyî dide."
+          },
+          {
+            "name": "Zêrê spî",
+            "alloy": "Bi palladyûm an zîv re tê tevlihevkirin û pir caran bi rodyûmê tê kirasandin ji bo ronahiyeke zîvî."
+          }
+        ]
+      },
+      "footnote": "Her perçeyekî GoldHelwah damxeya ayara xwe hildigire. Li ser daxwaza we, em damxeyê nîşanî we didin û rave dikin ka kîjan ayar herî baş li xemla we tê."
+    },
+    "trust": {
+      "eyebrow": "Çima GoldHelwah GmbH",
+      "title": "Çima GoldHelwah",
+      "items": [
+        {
+          "title": "Şêwirmendiya bi sebir",
+          "description": "Ji bo dawetê, diyariyê an jî her roj: em pêşî guhdarî dikin, paşê tiştê ku li we tê pêşniyar dikin."
+        },
+        {
+          "title": "Perçeyên rastîn, wêneyên rastîn",
+          "description": "Her wêne perçeyekî ji koleksiyona me ya xwe nîşan dide – bê mezinkirin."
+        },
+        {
+          "title": "Li gorî daxwazê tê çêkirin",
+          "description": "Nav, nexş, dirêjahî û mezinahî: em ramana we dikin perçeyekî amade."
+        },
+        {
+          "title": "Rû bi rû tê radestkirin",
+          "description": "Em perçeya we bi xwe radestî we dikin, kontrolkirî û bi ayara piştrastkirî."
+        }
+      ],
+      "description": "Zêrê rastîn bi 21, 18 û 14 qerat, şêwirmendiya dilsoz û perçeyên li gorî daxwaza we."
+    },
+    "cta": {
+      "badge": "Xizmeta GoldHelwah GmbH",
+      "title": "Li diyariyekê an perçeyekî taybet digerin?",
+      "description": "Em bi kêfxweşî di bijartin, daxwazên taybet û şêwirmendiya kesane de alîkariya we dikin.",
+      "primaryCta": "Koleksiyonê bibînin",
+      "secondaryCta": "Niha bigerin"
+    },
+    "customName": {
+      "title": "Navê we bi zêr",
+      "description": "Bi tîpên erebî an latînî, wek zincîr, bazin an jî pendant. Em bi we re tîp, qerat û dirêjahiyê dibijêrin, paşê perçeyekî çêdikin ku tenê yê we ye.",
+      "primaryCta": "Perçeyên bi nav bibînin",
+      "secondaryCta": "Li ser ramana xwe biaxivin"
+    },
+    "visit": {
+      "title": "Werin serdanê an bi me re têkilî daynin",
+      "description": "Em bi xwe bersiva her peyamê didin."
+    }
+  },
+  "Shop": {
+    "hero": {
+      "eyebrow": "GoldHelwah GmbH",
+      "title": "Koleksiyon",
+      "subtitle": "Her perçeyekî ji bo hûrguliyan vekin. Li ser daxwazê em buha û giraniyê ji we re dibêjin.",
+      "primaryCta": "Şêwirmendiyê bixwazin",
+      "secondaryCta": "Bigerin me",
+      "stats": {
+        "categories": "Kategorî",
+        "featured": "Bijartî",
+        "checkout": "Şêwirmendî"
+      },
+      "visualBadge": "Dîtina bijartî",
+      "visualAlt": "Pêşangeha xemlan a GoldHelwah GmbH",
+      "cards": {
+        "oneLabel": "Balkişandina dîtbarî",
+        "oneText": "Kartên berheman ên fireh bi wêneyên rastîn û nivîsa kurt.",
+        "twoLabel": "Avahiya katalogê",
+        "twoText": "Kategorî, hûrguliyên berheman û daxwazên şêwirmendiyê zelal û hêsan in."
+      }
+    },
+    "grid": {
+      "eyebrow": "Koleksiyon",
+      "title": "Kategorî",
+      "all": "Hemû",
+      "resultsSuffix": "perçe",
+      "emptyBadge": "Li ser daxwazê",
+      "emptyTitle": "Niha di vê kategoriyê de tiştek nayê nîşandan.",
+      "emptyText": "Gelek perçe li gorî daxwazê tên çêkirin. Ji me re bibêjin hûn li çi digerin.",
+      "resultCount": "{count, plural, =0 {Tu perçe tune} one {# perçe} other {# perçe}}"
+    },
+    "card": {
+      "cta": "Hûrgulî",
+      "personalization": "Navê taybet heye"
+    },
+    "modal": {
+      "close": "Bigire",
+      "fallbackCategory": "Koleksiyon",
+      "categoryLabel": "Kategorî",
+      "galleryLabel": "Galerî",
+      "galleryCountSuffix": "wêne",
+      "tagsLabel": "Hûrgulî",
+      "requestCta": "Vê perçeyê bixwazin",
+      "backCta": "Vegere",
+      "callCta": "Bigere",
+      "noteTitle": "Paşê çi dibe",
+      "note": "Daxwaza xwe bişînin – em ê bi giranî, buha û dema çêkirinê vegerin ba we."
+    }
+  },
+  "Contact": {
+    "hero": {
+      "eyebrow": "Têkilî",
+      "title": "Têkilî",
+      "subtitle": "Ji bo pirsek li ser perçeyekî, siparîşeke taybet an jî randevûyekê, ji me re binivîsin an jî bigerin.",
+      "primaryCta": "Koleksiyonê bibînin",
+      "secondaryCta": "Parastina daneyan bixwînin"
+    },
+    "cards": {
+      "consultationTitle": "Şêwirmendî",
+      "consultationValue": "Kesane û bijartî",
+      "consultationText": "Koleksiyon, ramanên diyariyan û daxwazên taybet bi awayekî kesane tên nîqaşkirin.",
+      "phoneTitle": "Telefon",
+      "phoneText": "Têkiliya rasterast ji bo pirsên bilez an randevûyê.",
+      "phoneCta": "Niha bigerin",
+      "emailTitle": "E-name",
+      "emailText": "Ji bo pirsên berheman, randevû an şêwirmendiya kesane ji me re binivîsin.",
+      "emailCta": "E-name bişînin",
+      "whatsappTitle": "WhatsApp",
+      "whatsappText": "Ji bo pirsên bilez û wêneyên ji pêşangehê îdeal e.",
+      "whatsappCta": "Axaftinê dest pê bikin"
+    },
+    "form": {
+      "eyebrow": "Bi me re têkilî daynin",
+      "title": "Peyama we",
+      "description": "Çend peyv bes in – em ê bi hemû hûrguliyan vegerin ba we.",
+      "highlights": "Têkilî",
+      "fields": {
+        "name": "Nav",
+        "email": "E-name",
+        "phone": "Telefon",
+        "message": "Peyam"
+      },
+      "placeholders": {
+        "name": "Navê we",
+        "email": "Navnîşana e-nameya we",
+        "phone": "Hejmara telefona we",
+        "message": "Mînak: zincîra navê bi 21 qerat, nêzî 45 cm"
+      },
+      "submit": "Peyamê bişînin",
+      "submitPending": "Tê şandin",
+      "success": "Spas! Peyama we gihîşt me. Em ê bi xwe bi we re têkilî daynin.",
+      "error": "Ji kerema xwe agahiyên xwe kontrol bikin û dîsa biceribînin.",
+      "validation": {
+        "name": "Ji kerema xwe navê xwe binivîsin.",
+        "email": "Ji kerema xwe navnîşaneke e-nameyê ya derbasdar binivîsin.",
+        "phone": "Ji kerema xwe hejmareke telefonê ya derbasdar binivîsin.",
+        "message": "Ji kerema xwe peyameke kurt binivîsin."
+      },
+      "productTitle": "Daxwaza we derbarê",
+      "optionsTitle": "Daxwazên we",
+      "requestTitle": "Vê perçeyê bixwazin",
+      "requiredField": "Ji kerema xwe vê qadê tije bikin.",
+      "productDefaultMessage": "Ez bi vê perçeyê re eleqedar im û dixwazim agahiyên zêdetir bistînim.",
+      "optional": "ne mecbûrî",
+      "allRequired": "Hemû qad mecbûrî ne."
+    },
+    "location": {
+      "eyebrow": "Cih",
+      "title": "Navnîşana me li Saarbrückenê",
+      "description": "Bi randevûyê em koleksiyonê nîşanî we didin û bi rehetî şîretan li we dikin.",
+      "addressLabel": "Navnîşan",
+      "phoneLabel": "Telefon",
+      "routeCta": "Rêyê plan bikin",
+      "callCta": "Bigere",
+      "mapTitle": "GoldHelwah li ser Google Maps",
+      "emailLabel": "E-name",
+      "whatsappCta": "WhatsApp"
+    }
+  },
+  "Impressum": {
+    "eyebrow": "Yasayî",
+    "title": "Agahiyên yasayî",
+    "description": "Agahî li gorî § 5 DDG (Qanûna Xizmetên Dîjîtal a Almanyayê).",
+    "complianceNoticeTitle": "Agahî li gorî § 5 DDG",
+    "complianceNoticeDescription": "Agahiyên jêrîn ji bo malpera Gold Helwah derbasdar in.",
+    "sections": [
+      {
+        "title": "Peydakar",
+        "lines": [
+          "Gold Helwah",
+          "Inh. Khaled Helwah",
+          "Breite Straße 9, 66115 Saarbrücken",
+          "Deutschland"
+        ]
+      },
+      {
+        "title": "Têkilî",
+        "lines": [
+          "Em bi kêfxweşî bersiva pirsên we didin:",
+          "Telefon: +49 173 537 1225",
+          "E-name: info@goldhelwah.de"
+        ]
+      },
+      {
+        "title": "Hejmara bacê (USt-IdNr.)",
+        "lines": [
+          "Hejmara nasnameya baca nirxê zêdekirî li gorî § 27 a Qanûna Baca Firotinê ya Almanyayê:",
+          "DE313207537"
+        ]
+      },
+      {
+        "title": "Nûner",
+        "lines": "Khaled Helwah"
+      },
+      {
+        "title": "Berpirsiyariya ji bo girêdanan",
+        "lines": [
+          "Malpera me girêdanên malperên derve yên kesên sêyem dihewîne ku em li ser naveroka wan kontrol nakin. Ji ber vê yekê em nikarin berpirsiyariya vê naveroka derve bigirin ser xwe.",
+          "Ji bo naveroka rûpelên girêdayî her tim peydakar an xwediyê wan berpirsiyar e.",
+          "Rûpelên girêdayî di dema girêdanê de ji bo binpêkirinên yasayî yên muhtemel hatin kontrolkirin. Wê demê tu naveroka neqanûnî nehat dîtin.",
+          "Bêyî nîşaneyên berbiçav ên binpêkirinê, kontrolkirina domdar a rûpelên girêdayî ne maqûl e. Ger em haya xwe ji binpêkirinan bibin, em ê wan girêdanan yekser rakin."
+        ]
+      },
+      {
+        "title": "Berpirsiyariya ji bo naverokê",
+        "lines": [
+          "Naveroka rûpelên me bi baldariyeke mezin hatiye amadekirin. Lê em nikarin rastî, temamî û nûbûna naverokê garantî bikin.",
+          "Wek peydakarê xizmetê, em li gorî § 5 DDG û qanûnên giştî ji naveroka xwe ya li ser van rûpelan berpirsiyar in.",
+          "Li gorî § 5 DDG, em ne mecbûr in ku agahiyên kesên sêyem ên hatine veguhastin an tomarkirin bişopînin an li rewşên ku çalakiyeke neqanûnî nîşan didin bikolin.",
+          "Erkên rakirin an astengkirina bikaranîna agahiyan li gorî qanûnên giştî bêbandor namînin.",
+          "Berpirsiyariyeke weha tenê ji dema ku em haya xwe ji binpêkirineke berbiçav dibin gengaz e. Ger em haya xwe ji binpêkirinên weha bibin, em ê naverokê yekser rakin."
+        ]
+      }
+    ],
+    "disclaimerTitle": "Mafê telîfê",
+    "disclaimerText": "Naverok û berhemên ku ji aliyê xwediyên malperê ve li ser van rûpelan hatine afirandin girêdayî qanûna mafê telîfê ya Almanyayê ne. Ji nû ve çêkirin, guhertin, belavkirin û her cure bikaranîna li derveyî sînorên mafê telîfê erêkirina nivîskî ya nivîskar an afirînerê têkildar dixwaze. Daxistin û kopiyên vê malperê tenê ji bo bikaranîna taybet û ne-bazirganî destûr in. Li cihê ku naveroka vê malperê ji aliyê xwedî ve nehatiye afirandin, mafê telîfê yê kesên sêyem tê parastin û naveroka weha bi vî rengî tê nîşankirin. Ger hûn dîsa jî haya xwe ji binpêkirineke mafê telîfê bibin, ji kerema xwe me agahdar bikin. Ger em haya xwe ji binpêkirinên yasayî bibin, em ê naveroka weha yekser rakin."
+  },
+  "Privacy": {
+    "eyebrow": "Parastina daneyan",
+    "title": "Agahiyên parastina daneyan",
+    "description": "Dema hûn vê malperê bi kar tînin an ji me re dinivîsin em kîjan daneyan bi kar tînin – û çima.",
+    "intro": "Ev malper ne dikana serhêl e, hesabên xerîdaran û fonksiyona dayînê tune ne. Em tenê daneyên teknîkî yên pêwîst û agahiyên ku hûn bi xwe ji me re dişînin bi kar tînin.",
+    "sections": [
+      {
+        "title": "1. Aliyê berpirsiyar",
+        "paragraphs": [
+          "Aliyê berpirsiyar ji bo xebitandina daneyan li ser vê malperê Gold Helwah e, Inh. Khaled Helwah, Breite Straße 9, 66115 Saarbrücken, Deutschland, telefon +49 173 537 1225, e-name info@goldhelwah.de.",
+          "Ger pirsên we li ser parastina daneyan hebin an hûn bixwazin mafên xwe bi kar bînin, hûn dikarin her dem bi me re têkilî daynin."
+        ]
+      },
+      {
+        "title": "2. Daneyên girêdana teknîkî",
+        "paragraphs": [
+          "Dema hûn serdana malperê dikin, dibe ku daneyên teknîkî yên pêwîst wek navnîşana IP, dîrok û dem, agahiyên gerokê û rûpelên ku hatine xwestin werin xebitandin.",
+          "Ev xebitandin ji bo pêşkêşkirina malperê bi ewlehî û pêbawerî pêwîst e."
+        ]
+      },
+      {
+        "title": "3. Têkilî û daxwaz",
+        "paragraphs": [
+          "Ger hûn bi forma têkiliyê, e-name, telefon an WhatsApp bi me re têkilî daynin, em agahiyên ku hûn didin tenê ji bo birêvebirina daxwaza we bi kar tînin.",
+          "Daneyên ku tên xebitandin bi mijara daxwaza we û agahiyên ku hûn bi me re parve dikin ve girêdayî ne."
+        ]
+      },
+      {
+        "title": "4. Hilbijartina ziman û cookieyên pêwîst",
+        "paragraphs": [
+          "Malper gelek zimanan piştgirî dike û dibe ku ji ber sedemên teknîkî zimanê ku we hilbijartiye tomar bike.",
+          "Ev agahî tenê ji bo nîşandana malperê bi zimanê we yê bijarte di serdanên paşê de tê bikaranîn."
+        ]
+      },
+      {
+        "title": "5. Mafên we",
+        "paragraphs": [
+          "Mafê we heye ku hûn agahiyan li ser daneyên xwe yên kesane yên tomarkirî bixwazin û, li cihê ku şertên yasayî pêk tên, rastkirin, jêbirin an sînordarkirina xebitandinê bixwazin.",
+          "Hûn dikarin li dijî xebitandinê jî îtiraz bikin an erêkirina ku we berê daye ji bo pêşerojê paşve bistînin."
+        ]
+      }
+    ],
+    "noticeTitle": "Guhertoya niha",
+    "noticeText": "Em van agahiyên parastina daneyan bi rêkûpêk kontrol dikin û her gava ku malper, kanalên têkiliyê an erkên me yên yasayî biguherin, wan nû dikin."
+  },
+  "Tracking": {
+    "title": "Rewşa siparîşê",
+    "description": "Rewşa niha ya siparîşa xwe ya li GoldHelwah GmbH bişopînin.",
+    "currentStatus": "Rewşa niha",
+    "timelineTitle": "Demnameya pêşketinê",
+    "timelineDescription": "Nûkirinên dawî yên siparîşa we.",
+    "contact": "Têkilî",
+    "phone": "Bigere",
+    "backToWebsite": "Vegere malperê",
+    "trackingNumberLabel": "Hejmara şopandinê",
+    "currentPublicStageLabel": "Gava niha",
+    "progressTitle": "Pêşketin",
+    "progressDescription": "Siparîşa we di sê gavan re derbas dibe. Her gava ku tiştek biguhere em wan nû dikin.",
+    "trackAnotherOrder": "Siparîşeke din bişopînin",
+    "contactSupport": "Bi piştgiriyê re têkilî daynin",
+    "notesTitle": "Peyamên derbarê siparîşa we",
+    "notesDescription": "Têbiniyên me derbarê perçeya we.",
+    "orderReceivedLabel": "Siparîş hat wergirtin",
+    "instructionsTitle": "Siparîşa xwe çawa bişopînin",
+    "instructionsDescription": "Li şûna girêdaneke rasterast, hejmara şopandina xwe ji menûya malperê bi kar bînin.",
+    "instructionsStepOne": "Rûpela destpêkê ya malperê vekin.",
+    "instructionsStepTwo": "Di menûyê de li ser \"Şopandina siparîşê\" bitikînin.",
+    "instructionsStepThree": "Hejmara şopandina xwe binivîsin.",
+    "receivedMessage": "Me siparîşa we wergirt. Dema ku bigihîje atolyeyê, hûn ê li vir bibînin.",
+    "receivedDescription": "Li benda destpêkê ye.",
+    "currentStageDescription": "Siparîşa we niha li vir e.",
+    "completedStageDescription": "Qediya.",
+    "upcomingStageDescription": "Hîn negihîştiye.",
+    "lookup": {
+      "eyebrow": "Şopandina siparîşê",
+      "title": "Siparîşa xwe bişopînin",
+      "description": "Bi hejmara şopandinê hûn dikarin bibînin ka perçeya we niha li ku ye.",
+      "helperTitle": "Hejmar ne li ba we ye?",
+      "helperDescription": "Ew di e-nameya piştrastkirina siparîşa we de ye. An jî bi lez telefonî me bikin.",
+      "formTitle": "Hejmara şopandinê",
+      "formDescription": "Bi GH- dest pê dike.",
+      "label": "Hejmara şopandinê",
+      "placeholder": "GH-20260618-K7M2QX",
+      "submit": "Siparîşê bişopînin",
+      "emptyError": "Ji kerema xwe hejmara şopandina xwe binivîsin."
+    },
+    "support": {
+      "title": "Pirsên we li ser vê siparîşê hene?",
+      "description": "Ji me re binivîsin – em bi xwe bersiv didin.",
+      "success": "Peyama we hat şandin.",
+      "error": "Niha me nikarî peyama we bişîne.",
+      "messageMin": "Ji kerema xwe daxwaza xwe bi kêmî 10 tîpan rave bikin."
+    },
+    "stages": {
+      "order_in_workshop": "Li atolyeyê",
+      "shipping": "Di rê de ye",
+      "ready_for_pickup": "Ji bo wergirtinê amade ye"
+    }
+  },
+  "AGB": {
+    "eyebrow": "Yasayî",
+    "title": "Merc û şert",
+    "description": "Merc ji bo şêwirmendî, daxwaz û karên li gorî siparîşê li GoldHelwah GmbH.",
+    "sections": [
+      {
+        "title": "Qada derbasdariyê",
+        "text": "Ev merc ji bo şêwirmendî, daxwaz û xizmetên ku bi awayekî kesane hatine lihevkirin derbasdar in."
+      },
+      {
+        "title": "Berhem û hebûn",
+        "text": "Pêşkêşkirin ne girêdayî ne û bi piştrastkirinê ve girêdayî ne."
+      },
+      {
+        "title": "Sêwiranên taybet",
+        "text": "Karên taybet daxwazên rast û erêkirina xerîdar hewce dikin."
+      },
+      {
+        "title": "Buha, wergirtin û radestkirin",
+        "text": "Merc tenê bi awayê ku bi nivîskî û kesane hatine lihevkirin derbasdar in."
+      },
+      {
+        "title": "Berpirsiyarî û mafê telîfê",
+        "text": "Berpirsiyarî bi qasî ku qanûn destûrê dide sînordar e; wêne û naverok parastî ne."
+      },
+      {
+        "title": "Parastina daneyan û hukmên dawî",
+        "text": "Agahiyên me yên parastina daneyan derbasdar in. Li cihê ku destûr hebe qanûna Almanyayê derbasdar e."
+      }
+    ]
+  },
+  "Common": {
+    "loading": "Tê barkirin…"
+  },
+  "Promo": {
+    "close": "Bigire",
+    "dismiss": "Ne niha"
+  }
+}

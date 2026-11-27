@@ -2,6 +2,7 @@ import { AboutSection } from "@/components/site/AboutSection";
 import { CustomNameFeature } from "@/components/site/CustomNameFeature";
 import { FeaturedCategories } from "@/components/site/FeaturedCategories";
 import { FeaturedProducts } from "@/components/site/FeaturedProducts";
+import { GoldGuideSection } from "@/components/site/GoldGuideSection";
 import { HeroSection } from "@/components/site/HeroSection";
 import { TrustSection } from "@/components/site/TrustSection";
 import { VisitSection } from "@/components/site/VisitSection";
@@ -29,11 +30,10 @@ export function HomeContent({ categories, featuredProducts, heroImageUrl, latest
     return true;
   });
 
+  // The name-jewellery feature is only shown while there are name pieces to
+  // show; with another piece's photo it would promise something different.
   const customNameCategory = categories.find((category) => category.slug === customNameCategorySlug);
-  const customNameImage =
-    showcase.find((product) => product.categorySlug === customNameCategorySlug)?.imageUrl ||
-    customNameCategory?.imageUrl ||
-    visualProducts[1]?.imageUrl;
+  const customNameImage = showcase.find((product) => product.categorySlug === customNameCategorySlug)?.imageUrl;
 
   return (
     <>
@@ -41,8 +41,11 @@ export function HomeContent({ categories, featuredProducts, heroImageUrl, latest
       <TrustSection />
       <FeaturedCategories categories={categories} />
       <FeaturedProducts products={showcase} />
-      <CustomNameFeature categorySlug={customNameCategory?.slug} imageUrl={customNameImage} />
+      {customNameCategory && customNameImage ? (
+        <CustomNameFeature categorySlug={customNameCategory.slug} imageUrl={customNameImage} />
+      ) : null}
       <AboutSection />
+      <GoldGuideSection />
       <VisitSection />
     </>
   );

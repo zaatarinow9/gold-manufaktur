@@ -86,7 +86,7 @@
           "label": "Kategorien"
         },
         {
-          "value": "5",
+          "value": "6",
           "label": "Sprachen"
         },
         {
@@ -142,6 +142,116 @@
       "teamLabel": "Unser Ansatz",
       "story": "Vom ersten Gespräch bis zur Übergabe sprechen Sie direkt mit uns – ohne Zwischenhändler.",
       "locationLabel": "Vor Ort"
+    },
+    "goldGuide": {
+      "eyebrow": "Goldwissen",
+      "title": "Gold, Karat und Feingehalt – einfach erklärt",
+      "intro": "Jedes echte Goldstück trägt eine kleine Zahl: den Feingehaltsstempel. Er verrät, wie viel reines Gold im Schmuck steckt. Hier erfahren Sie, was die gängigen Legierungen bedeuten, wofür sie sich eignen – und wie Gold die Menschen seit über 6.000 Jahren begleitet.",
+      "fineness": {
+        "title": "Was bedeutet die Zahl?",
+        "description": "Der Stempel nennt den Anteil reinen Goldes in Tausendsteln: 750 heißt, 750 von 1.000 Teilen sind Feingold, der Rest ist Silber, Kupfer oder Palladium. Karat misst denselben Anteil in 24steln – 24 Karat ist reines Gold.",
+        "formulaLabel": "Vom Stempel zum Karat",
+        "formula": "750 ÷ 1000 × 24 = 18 K",
+        "formulaNote": "Zahlen wie 725 oder 700 sind keine üblichen Feingehalte. Achten Sie auf einen der hier genannten Stempel – meist innen im Ring oder am Verschluss der Kette.",
+        "purityLabel": "{value} Prozent Feingold",
+        "items": [
+          {
+            "hallmark": "999",
+            "karat": "24 K",
+            "title": "Feingold",
+            "tag": "Wertanlage",
+            "note": "Nahezu reines Gold. Sehr weich und intensiv gelb – deshalb vor allem für Barren und Anlagemünzen statt für Schmuck."
+          },
+          {
+            "hallmark": "916",
+            "karat": "22 K",
+            "title": "Traditionelles Münzgold",
+            "note": "Satt in Farbe und Wert. Klassisch bei Sovereign und Krügerrand und als Schmuck in Indien und am Golf verbreitet."
+          },
+          {
+            "hallmark": "875",
+            "karat": "21 K",
+            "title": "Der orientalische Klassiker",
+            "tag": "Unsere Spezialität",
+            "note": "Das traditionelle Gold des Orients: warmes, tiefes Gelb und dennoch stabil genug für Brautsets, Armreifen und Namensketten."
+          },
+          {
+            "hallmark": "750",
+            "karat": "18 K",
+            "title": "Internationaler Edelschmuck",
+            "note": "Der weltweite Standard für hochwertigen Schmuck. Ideal für Ringe mit Steinen und Stücke, die ein Leben lang edel wirken sollen."
+          },
+          {
+            "hallmark": "585",
+            "karat": "14 K",
+            "title": "Deutschlands Liebling",
+            "tag": "In Deutschland am beliebtesten",
+            "note": "Robust und kratzfest, mit hellerem Ton. Die meistverkaufte Legierung in Deutschland – ideal für Ketten und Alltagsringe."
+          },
+          {
+            "hallmark": "375",
+            "karat": "9 K",
+            "title": "Robustes Alltagsgold",
+            "note": "Sehr widerstandsfähig und preiswert. Beliebt für Kinderschmuck und Stücke, die täglich getragen werden."
+          },
+          {
+            "hallmark": "333",
+            "karat": "8 K",
+            "title": "Der Einstieg",
+            "note": "Der niedrigste Feingehalt, der in Deutschland als Gold verkauft werden darf. Hart und günstig, mit blasserer Farbe."
+          }
+        ]
+      },
+      "history": {
+        "title": "Über 6.000 Jahre Gold",
+        "description": "Kein Metall fasziniert die Menschen so lange. Einige Stationen auf dem Weg zu dem Schmuck, den wir heute fertigen.",
+        "items": [
+          {
+            "era": "um 4500 v. Chr.",
+            "title": "Der erste Goldschatz",
+            "text": "In der Nekropole von Warna am Schwarzen Meer, im heutigen Bulgarien, liegt das älteste bisher gefundene bearbeitete Gold."
+          },
+          {
+            "era": "um 1323 v. Chr.",
+            "title": "Das Gold der Pharaonen",
+            "text": "Für die Ägypter war Gold das Fleisch der Götter. Allein die Totenmaske Tutanchamuns enthält über zehn Kilogramm davon."
+          },
+          {
+            "era": "um 600 v. Chr.",
+            "title": "Die ersten Münzen",
+            "text": "In Lydien, im Westen der heutigen Türkei, wurden die ersten Münzen geprägt – Gold wurde zu Geld."
+          },
+          {
+            "era": "696 n. Chr.",
+            "title": "Der Golddinar",
+            "text": "Kalif Abd al-Malik ließ in Damaskus den Golddinar prägen. Jahrhundertelang vertraute man ihm von Andalusien bis Persien."
+          },
+          {
+            "era": "1884",
+            "title": "Der Feingehalt in Deutschland",
+            "text": "Ein Reichsgesetz legte den Goldgehalt in Tausendsteln fest. Die gestempelten Zahlen – 333, 585, 750 – gelten bis heute."
+          }
+        ]
+      },
+      "colours": {
+        "title": "Gelb, Rosé oder Weiß?",
+        "description": "Reines Gold ist für Schmuck, der täglich getragen wird, zu weich. Deshalb wird es mit anderen Metallen legiert – sie bestimmen die Farbe, der Feingehalt bleibt gleich.",
+        "items": [
+          {
+            "name": "Gelbgold",
+            "alloy": "Gold mit Silber und Kupfer im Gleichgewicht – der klassische, warme Ton."
+          },
+          {
+            "name": "Roségold",
+            "alloy": "Ein höherer Kupferanteil sorgt für den sanften, rötlichen Schimmer."
+          },
+          {
+            "name": "Weißgold",
+            "alloy": "Mit Palladium oder Silber legiert und oft rhodiniert – für einen hellen, silbrigen Glanz."
+          }
+        ]
+      },
+      "footnote": "Jedes Stück von GoldHelwah trägt seinen Feingehaltsstempel. Auf Wunsch zeigen wir Ihnen den Stempel und erklären, welche Legierung zu Ihrem Schmuck am besten passt."
     },
     "trust": {
       "eyebrow": "Warum Gold Helwah",

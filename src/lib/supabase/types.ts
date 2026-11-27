@@ -19,6 +19,7 @@ export type Database = {
           description_en: string | null;
           description_fr: string | null;
           description_tr: string | null;
+          description_ku: string | null;
           id: string;
           image_url: string | null;
           is_active: boolean;
@@ -27,6 +28,7 @@ export type Database = {
           name_en: string | null;
           name_fr: string | null;
           name_tr: string | null;
+          name_ku: string | null;
           slug: string;
           sort_order: number;
           supports_name_customization: boolean;
@@ -41,6 +43,7 @@ export type Database = {
           description_en?: string | null;
           description_fr?: string | null;
           description_tr?: string | null;
+          description_ku?: string | null;
           id?: string;
           image_url?: string | null;
           is_active?: boolean;
@@ -49,6 +52,7 @@ export type Database = {
           name_en?: string | null;
           name_fr?: string | null;
           name_tr?: string | null;
+          name_ku?: string | null;
           slug: string;
           sort_order?: number;
           supports_name_customization?: boolean;
@@ -63,6 +67,7 @@ export type Database = {
           description_en?: string | null;
           description_fr?: string | null;
           description_tr?: string | null;
+          description_ku?: string | null;
           id?: string;
           image_url?: string | null;
           is_active?: boolean;
@@ -71,6 +76,7 @@ export type Database = {
           name_en?: string | null;
           name_fr?: string | null;
           name_tr?: string | null;
+          name_ku?: string | null;
           slug?: string;
           sort_order?: number;
           supports_name_customization?: boolean;
@@ -327,6 +333,7 @@ export type Database = {
           name_en: string | null;
           name_fr: string | null;
           name_tr: string | null;
+          name_ku: string | null;
           sort_order: number;
           updated_at: string;
         };
@@ -341,6 +348,7 @@ export type Database = {
           name_en?: string | null;
           name_fr?: string | null;
           name_tr?: string | null;
+          name_ku?: string | null;
           sort_order?: number;
           updated_at?: string;
         };
@@ -355,6 +363,7 @@ export type Database = {
           name_en?: string | null;
           name_fr?: string | null;
           name_tr?: string | null;
+          name_ku?: string | null;
           sort_order?: number;
           updated_at?: string;
         };
@@ -374,6 +383,7 @@ export type Database = {
           label_en: string | null;
           label_fr: string | null;
           label_tr: string | null;
+          label_ku: string | null;
           sort_order: number;
           type: Database["public"]["Enums"]["option_type"];
           updated_at: string;
@@ -392,6 +402,7 @@ export type Database = {
           label_en?: string | null;
           label_fr?: string | null;
           label_tr?: string | null;
+          label_ku?: string | null;
           sort_order?: number;
           type: Database["public"]["Enums"]["option_type"];
           updated_at?: string;
@@ -410,6 +421,7 @@ export type Database = {
           label_en?: string | null;
           label_fr?: string | null;
           label_tr?: string | null;
+          label_ku?: string | null;
           sort_order?: number;
           type?: Database["public"]["Enums"]["option_type"];
           updated_at?: string;
@@ -766,6 +778,7 @@ export type Database = {
           description_en: string | null;
           description_fr: string | null;
           description_tr: string | null;
+          description_ku: string | null;
           id: string;
           is_active: boolean;
           is_featured: boolean;
@@ -774,6 +787,7 @@ export type Database = {
           name_en: string | null;
           name_fr: string | null;
           name_tr: string | null;
+          name_ku: string | null;
           sku: string;
           slug: string;
           sort_order: number;
@@ -791,6 +805,7 @@ export type Database = {
           description_en?: string | null;
           description_fr?: string | null;
           description_tr?: string | null;
+          description_ku?: string | null;
           id?: string;
           is_active?: boolean;
           is_featured?: boolean;
@@ -799,6 +814,7 @@ export type Database = {
           name_en?: string | null;
           name_fr?: string | null;
           name_tr?: string | null;
+          name_ku?: string | null;
           sku: string;
           slug: string;
           sort_order?: number;
@@ -816,6 +832,7 @@ export type Database = {
           description_en?: string | null;
           description_fr?: string | null;
           description_tr?: string | null;
+          description_ku?: string | null;
           id?: string;
           is_active?: boolean;
           is_featured?: boolean;
@@ -824,6 +841,7 @@ export type Database = {
           name_en?: string | null;
           name_fr?: string | null;
           name_tr?: string | null;
+          name_ku?: string | null;
           sku?: string;
           slug?: string;
           sort_order?: number;

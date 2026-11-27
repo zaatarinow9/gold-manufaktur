@@ -27,6 +27,7 @@ export const localeLabels: Record<AppLocale, string> = {
   en: "English",
   fr: "Français",
   tr: "Türkçe",
+  ku: "Kurdî",
 };
 
 const rtlLocales = new Set<AppLocale>(["ar"]);

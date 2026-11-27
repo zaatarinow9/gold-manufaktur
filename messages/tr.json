@@ -86,7 +86,7 @@
           "label": "Kategori"
         },
         {
-          "value": "5",
+          "value": "6",
           "label": "Dil"
         },
         {
@@ -142,6 +142,116 @@
       "teamLabel": "Yaklaşımımız",
       "story": "İlk sorudan parçayı teslim alana kadar doğrudan bizimle görüşürsünüz; aracı yok.",
       "locationLabel": "Adres"
+    },
+    "goldGuide": {
+      "eyebrow": "Altın rehberi",
+      "title": "Altın, ayar ve damga – kısaca",
+      "intro": "Her gerçek altın parçanın üzerinde küçük bir sayı vardır: ayar damgası. Bu sayı, parçada ne kadar saf altın olduğunu gösterir. Burada yaygın ayarların ne anlama geldiğini, hangisinin ne için kullanıldığını – ve altının 6.000 yılı aşkın süredir insanlara nasıl eşlik ettiğini bulacaksınız.",
+      "fineness": {
+        "title": "Sayı ne anlama geliyor?",
+        "description": "Damga, saf altın oranını binde olarak verir: 750, 1.000 parçanın 750’sinin saf altın olduğu, gerisinin gümüş, bakır veya paladyum olduğu anlamına gelir. Ayar (karat) aynı oranı 24 üzerinden ölçer – 24 ayar saf altındır.",
+        "formulaLabel": "Damgadan ayara",
+        "formula": "750 ÷ 1000 × 24 = 18 K",
+        "formulaNote": "725 veya 700 gibi sayılar standart ayar değildir. Burada listelenen damgalardan birine bakın – genellikle yüzüğün iç kısmında veya zincirin kilidinde bulunur.",
+        "purityLabel": "Yüzde {value} saf altın",
+        "items": [
+          {
+            "hallmark": "999",
+            "karat": "24 K",
+            "title": "Has altın",
+            "tag": "Yatırım",
+            "note": "Neredeyse saf altın. Çok yumuşak ve yoğun sarı olduğu için takıdan çok külçe ve yatırım sikkelerinde kullanılır."
+          },
+          {
+            "hallmark": "916",
+            "karat": "22 K",
+            "title": "Geleneksel sikke altını",
+            "note": "Rengi ve değeri dolgun. Sovereign ve Krugerrand’ın klasiği; Hindistan’da ve Körfez’de takı olarak çok yaygın."
+          },
+          {
+            "hallmark": "875",
+            "karat": "21 K",
+            "title": "Doğu’nun klasiği",
+            "tag": "Uzmanlığımız",
+            "note": "Orta Doğu’nun geleneksel altını: sıcak, derin bir sarı ve yine de gelin setleri, bilezikler ve isim kolyeleri için yeterince sağlam."
+          },
+          {
+            "hallmark": "750",
+            "karat": "18 K",
+            "title": "Uluslararası mücevher",
+            "note": "Kaliteli mücevherin dünya standardı. Taşlı yüzükler ve ömür boyu değerli görünmesi gereken parçalar için ideal."
+          },
+          {
+            "hallmark": "585",
+            "karat": "14 K",
+            "title": "Almanya’nın favorisi",
+            "tag": "Almanya’da en çok tercih edilen",
+            "note": "Dayanıklı ve çizilmeye karşı dirençli, daha açık bir tonda. Almanya’da en çok satılan ayar – zincirler ve günlük yüzükler için mükemmel."
+          },
+          {
+            "hallmark": "375",
+            "karat": "9 K",
+            "title": "Sağlam günlük altın",
+            "note": "Çok dayanıklı ve uygun fiyatlı. Çocuk takılarında ve her gün takılan parçalarda sevilir."
+          },
+          {
+            "hallmark": "333",
+            "karat": "8 K",
+            "title": "Giriş seviyesi",
+            "note": "Almanya’da altın olarak satılabilen en düşük ayar. Sert ve ucuz, rengi daha soluk."
+          }
+        ]
+      },
+      "history": {
+        "title": "6.000 yılı aşkın altın",
+        "description": "Hiçbir metal insanları bu kadar uzun süre büyülemedi. Bugün ürettiğimiz takılara giden yoldan birkaç durak.",
+        "items": [
+          {
+            "era": "MÖ 4500 civarı",
+            "title": "İlk altın hazinesi",
+            "text": "Bugünkü Bulgaristan’da, Karadeniz kıyısındaki Varna nekropolünde şimdiye kadar bulunan en eski işlenmiş altın yatıyor."
+          },
+          {
+            "era": "MÖ 1323 civarı",
+            "title": "Firavunların altını",
+            "text": "Mısırlılar için altın tanrıların etiydi. Yalnızca Tutankamon’un ölüm maskesinde on kilogramdan fazla altın var."
+          },
+          {
+            "era": "MÖ 600 civarı",
+            "title": "İlk sikkeler",
+            "text": "Bugünkü Türkiye’nin batısındaki Lidya’da ilk sikkeler basıldı – altın paraya dönüştü."
+          },
+          {
+            "era": "MS 696",
+            "title": "Altın dinar",
+            "text": "Halife Abdülmelik, altın dinarı Şam’da bastırdı. Yüzyıllar boyunca Endülüs’ten İran’a kadar güvenilen bir para oldu."
+          },
+          {
+            "era": "1884",
+            "title": "Almanya’da ayar damgası",
+            "text": "Bir Alman yasası altın oranını binde olarak belirledi. Damgalanan sayılar – 333, 585, 750 – bugün hâlâ geçerli."
+          }
+        ]
+      },
+      "colours": {
+        "title": "Sarı, pembe mi beyaz mı?",
+        "description": "Saf altın, her gün takılan takılar için fazla yumuşaktır. Bu yüzden başka metallerle alaşım yapılır – rengi bunlar belirler, ayar aynı kalır.",
+        "items": [
+          {
+            "name": "Sarı altın",
+            "alloy": "Gümüş ve bakırla dengeli altın – klasik sıcak ton."
+          },
+          {
+            "name": "Rose altın",
+            "alloy": "Daha yüksek bakır oranı yumuşak, pembemsi parıltıyı verir."
+          },
+          {
+            "name": "Beyaz altın",
+            "alloy": "Paladyum veya gümüşle alaşımlanır ve parlak, gümüşi bir görünüm için genellikle rodyum kaplanır."
+          }
+        ]
+      },
+      "footnote": "GoldHelwah’ın her parçası ayar damgasını taşır. İsterseniz damgayı gösterir ve takınıza en uygun ayarı açıklarız."
     },
     "trust": {
       "eyebrow": "Neden GoldHelwah GmbH",

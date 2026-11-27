@@ -1,5 +1,5 @@
 import { MessageCircle, Phone } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { PageHeader } from "@/components/site/PageHeader";
 import { TrackingLookupForm } from "@/components/site/TrackingLookupForm";
@@ -12,6 +12,7 @@ type TrackingLookupPageProps = {
 
 export default async function TrackingLookupPage({ params }: TrackingLookupPageProps) {
   const locale = await resolveLocale(params);
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Tracking" });
 
   return (

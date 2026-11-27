@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { AdminShell } from "@/components/admin/AdminShell";
@@ -40,8 +41,12 @@ export default async function AdminLayout({
   setRequestLocale(locale);
 
   return (
-    <AdminShell currentUser={currentUser} navCounts={navCounts}>
-      {children}
-    </AdminShell>
+    // Without a messages prop the provider passes on every text, including
+    // the dashboard texts the public layout leaves out.
+    <NextIntlClientProvider>
+      <AdminShell currentUser={currentUser} navCounts={navCounts}>
+        {children}
+      </AdminShell>
+    </NextIntlClientProvider>
   );
 }

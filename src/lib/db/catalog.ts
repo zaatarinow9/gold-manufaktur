@@ -4,7 +4,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { parseOptionValues } from "@/lib/catalog/optionValues";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { resolveSupportsNameCustomization } from "@/lib/catalog/nameCustomization";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabasePublicClient } from "@/lib/supabase/public";
 import type { TableRow } from "@/lib/supabase/types";
 import type {
   CatalogCategory,
@@ -81,6 +81,7 @@ function getLocalizedValue<
     row[`${prefix}_en`],
     row[`${prefix}_fr`],
     row[`${prefix}_tr`],
+    row[`${prefix}_ku`],
     row[`${prefix}_ar`],
   ];
 
@@ -160,7 +161,7 @@ async function fetchActiveCategories(
   locale: AppLocale,
   slug?: string
 ): Promise<CatalogCategory[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   const capabilities = await getPublicCatalogSchemaCapabilities();
   let query = supabase
     .from("categories")
@@ -206,7 +207,7 @@ async function loadPublicOptionGroups(
     return new Map();
   }
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   const capabilities = await getPublicCatalogSchemaCapabilities();
   let groupQuery = supabase
     .from("option_groups")
@@ -291,7 +292,7 @@ async function hydratePublicProducts(
     return [];
   }
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   const capabilities = await getPublicCatalogSchemaCapabilities();
   const categoryIds = [
     ...new Set(products.map((product) => product.category_id).filter(Boolean)),
@@ -380,7 +381,7 @@ export async function getProductImages(productIds: string[]) {
     return {} as Record<string, string[]>;
   }
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   const { data, error } = await supabase
     .from("product_images")
     .select("product_id, image_url, sort_order")
@@ -420,7 +421,7 @@ export async function getPublicProducts(
   locale: AppLocale,
   filters: PublicProductFilters = {}
 ): Promise<CatalogProduct[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   const capabilities = await getPublicCatalogSchemaCapabilities();
   const categoryIds = filters.categorySlug
     ? (await fetchActiveCategories(locale, filters.categorySlug)).map(
@@ -516,8 +517,19 @@ export async function getHomepageCatalog(
     .sort((left, right) => (Date.parse(right.createdAt) || 0) - (Date.parse(left.createdAt) || 0))
     .slice(0, 8);
 
-  // The home page lists every category as a compact index.
-  return { categories, featuredProducts, latestProducts };
+  // Only categories that actually have pieces are listed, each with the photo
+  // of its first piece, so the index never leads to an empty page.
+  const firstImageByCategory = new Map<string, string>();
+  for (const product of products) {
+    if (product.categoryId && product.imageUrl && !firstImageByCategory.has(product.categoryId)) {
+      firstImageByCategory.set(product.categoryId, product.imageUrl);
+    }
+  }
+  const stockedCategories = categories
+    .filter((category) => firstImageByCategory.has(category.id))
+    .map((category) => ({ ...category, imageUrl: firstImageByCategory.get(category.id) ?? category.imageUrl }));
+
+  return { categories: stockedCategories, featuredProducts, latestProducts };
 }
 
 export async function getPublicProductByIdOrSlug(

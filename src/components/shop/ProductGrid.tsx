@@ -2,7 +2,7 @@
 
 import { MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { companyInfo } from "@/lib/site";
@@ -14,8 +14,6 @@ import { ProductGalleryModal } from "./ProductGalleryModal";
 
 type ProductGridProps = {
   categories: CatalogCategory[];
-  initialCategory?: string;
-  initialProduct?: string;
   products: CatalogProduct[];
 };
 
@@ -31,15 +29,26 @@ function syncQuery(key: "category" | "product", value: string | null) {
   }
 }
 
-export function ProductGrid({ categories, initialCategory, initialProduct, products }: ProductGridProps) {
+export function ProductGrid({ categories, products }: ProductGridProps) {
   const t = useTranslations("Shop");
   const nav = useTranslations("Nav");
 
-  const knownCategory = categories.some((category) => category.slug === initialCategory);
-  const [activeCategory, setActiveCategory] = useState(knownCategory ? initialCategory! : "all");
-  const [selectedProduct, setSelectedProduct] = useState<CatalogProduct | null>(
-    () => products.find((product) => product.slug === initialProduct || product.id === initialProduct) ?? null
-  );
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [selectedProduct, setSelectedProduct] = useState<CatalogProduct | null>(null);
+
+  // The shop page is cached as a static page, so a shared ?category= or
+  // ?product= link is applied here in the browser after it loads.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const initialCategory = params.get("category");
+    const initialProduct = params.get("product");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the address bar
+    if (initialCategory && categories.some((category) => category.slug === initialCategory)) setActiveCategory(initialCategory);
+    if (initialProduct) {
+      const product = products.find((item) => item.slug === initialProduct || item.id === initialProduct);
+      if (product) setSelectedProduct(product);
+    }
+  }, [categories, products]);
 
   const categoryBySlug = useMemo(() => new Map(categories.map((category) => [category.slug, category])), [categories]);
 

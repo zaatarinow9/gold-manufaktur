@@ -96,7 +96,7 @@ type GroupFormState = {
   sortOrder: number;
 };
 
-const emptyText = (): LocalizedText => ({ ar: "", de: "", en: "", fr: "", tr: "" });
+const emptyText = (): LocalizedText => ({ ar: "", de: "", en: "", fr: "", ku: "", tr: "" });
 const newRowId = () => Math.random().toString(36).slice(2, 10);
 
 function toFieldType(type: OptionType): FieldType {
@@ -170,7 +170,7 @@ function FieldEditor({
   const applyPreset = (preset: PresetKey) => {
     const read = (key: string) =>
       Object.fromEntries(
-        (["de", "ar", "en", "fr", "tr"] as const).map((language) => [
+        (["de", "ar", "en", "fr", "tr", "ku"] as const).map((language) => [
           language,
           t(`presets.${preset}.${key}.${language}`),
         ])

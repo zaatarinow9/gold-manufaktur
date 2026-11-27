@@ -39,6 +39,7 @@ function createLocalizedText(
     de,
     en,
     fr,
+    ku: "",
     tr,
   } satisfies LocalizedText;
 }
@@ -895,15 +896,15 @@ export function getDecoySettingsSnapshot(): AdminSettingsSnapshot {
     publicVisualSettings: {
       homepageHeroImageUrl: "",
       promoPopup: {
-        ctaText: { ar: "", de: "", en: "", fr: "", tr: "" },
+        ctaText: { ar: "", de: "", en: "", fr: "", ku: "", tr: "" },
         ctaUrl: "",
-        description: { ar: "", de: "", en: "", fr: "", tr: "" },
+        description: { ar: "", de: "", en: "", fr: "", ku: "", tr: "" },
         enabled: false,
         endsAt: "",
         imageUrl: "",
         showOnce: true,
         startsAt: "",
-        title: { ar: "", de: "", en: "", fr: "", tr: "" },
+        title: { ar: "", de: "", en: "", fr: "", ku: "", tr: "" },
       },
       shopHeroImageUrl: "",
       staticImages: {
