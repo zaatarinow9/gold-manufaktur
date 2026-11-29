@@ -2,6 +2,8 @@ import "server-only";
 
 import { cache } from "react";
 
+import { productionSiteUrl } from "@/lib/site";
+
 import { getDecoySettingsSnapshot } from "@/lib/admin/decoyData";
 import type {
   StaticSiteImageRecord,
@@ -478,6 +480,12 @@ function getMissingSiteSettingsEnvVars() {
 export function getSiteBaseUrl() {
   const explicit =
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || process.env.SITE_URL?.trim();
+
+  // Links in e-mails always use the shop's own domain in production, even if
+  // an older *.vercel.app address is still set in the environment.
+  if (process.env.VERCEL_ENV === "production" && (!explicit || /\.vercel\.app/iu.test(explicit))) {
+    return productionSiteUrl;
+  }
 
   if (explicit) {
     return explicit.replace(/\/+$/u, "");

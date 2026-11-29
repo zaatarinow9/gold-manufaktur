@@ -4,6 +4,8 @@ import { routing, type AppLocale } from "@/i18n/routing";
 import { getPhoneHref, normalizePhoneNumber } from "@/lib/phone";
 
 export const siteName = "GoldHelwah GmbH";
+/** The shop's public address; used for links in e-mails. */
+export const productionSiteUrl = "https://www.goldhelwah.de";
 export const brandLogoPath = "/brand/goldhelwah-logo.svg";
 
 /** Main pages shown in the header. */

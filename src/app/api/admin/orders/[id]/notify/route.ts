@@ -2,6 +2,7 @@ import { getPublicTrackingStageFromStatus } from "@/lib/orderTracking/publicStag
 import { getAdminSessionContext } from "@/lib/admin/auth";
 import { orderNotificationSchema } from "@/lib/admin/tracking";
 import { isAdminDecoyEnabled } from "@/lib/db/adminDecoy";
+import { getSiteBaseUrl } from "@/lib/db/siteSettings";
 import { getScopedOrderDetail } from "@/lib/db/orders";
 import { sendTransactionalEmail } from "@/lib/email/service";
 import { getContentLength, hasTrustedOrigin } from "@/lib/security/http";
@@ -106,8 +107,10 @@ export async function POST(
       result.data.message,
       "",
       `Tracking-Status: ${result.data.trackingStatus}`,
-      'Sie koennen Ihren Auftrag ueber den Menuepunkt "Auftrag verfolgen" auf unserer Website verfolgen und dort Ihre Tracking-Nummer eingeben.',
-      process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://gold-manufaktur.vercel.app",
+      'Sie können Ihren Auftrag über den Menüpunkt "Auftrag verfolgen" auf unserer Website verfolgen und dort Ihre Tracking-Nummer eingeben.',
+      "",
+      "Auftrag verfolgen:",
+      `${getSiteBaseUrl()}/de/tracking/${encodeURIComponent(order.trackingNumber)}`,
     ].join("\n"),
   });
 

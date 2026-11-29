@@ -2,6 +2,7 @@ import "server-only";
 
 import type { Json } from "@/lib/supabase/types";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { renderTextEmail } from "./layout";
 import { sendViaSmtp, type SmtpAttachment, type SmtpTransportConfig } from "./smtp";
 
 export type TransactionalEmailInput = {
@@ -183,6 +184,10 @@ export async function sendTransactionalEmail(
   input: TransactionalEmailInput
 ): Promise<EmailDispatchResult> {
   const recipientEmail = input.recipientEmail.trim();
+  // E-mails written as plain text get the shared design as well.
+  if (!input.html && input.text.trim()) {
+    input = { ...input, html: renderTextEmail(input.subject, input.text) };
+  }
   const logHtml =
     input.logHtml === undefined ? input.html ?? null : input.logHtml;
   const logMetadata = input.logMetadata ?? input.metadata ?? {};

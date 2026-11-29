@@ -19,6 +19,7 @@ import {
   normalizeOptionalUuid,
 } from "@/lib/admin/orderWorkflow";
 import { createAdminNotification } from "@/lib/db/notifications";
+import { renderEmailLayout } from "@/lib/email/layout";
 import {
   getAdminNotificationEmail,
   getSiteBaseUrl,
@@ -1600,20 +1601,22 @@ async function dispatchAdminOrderNotificationEmail(input: {
   ]
     .filter(Boolean)
     .join("\n");
-  const html = [
-    "<div style=\"font-family:Arial,sans-serif;color:#111;line-height:1.6\">",
-    "<p>Guten Tag,</p>",
-    "<p>Ein neuer Werkstattauftrag ist eingegangen.</p>",
-    "<table style=\"border-collapse:collapse;margin:16px 0\">",
-    `<tr><td style="padding:4px 12px 4px 0;font-weight:600">Auftragsreferenz</td><td>${input.trackingNumber}</td></tr>`,
-    `<tr><td style="padding:4px 12px 4px 0;font-weight:600">Produkt</td><td>${input.productName}</td></tr>`,
-    `<tr><td style="padding:4px 12px 4px 0;font-weight:600">Kunde</td><td>${input.customerName || "Nicht angegeben"}</td></tr>`,
-    `<tr><td style="padding:4px 12px 4px 0;font-weight:600">Eingegangen am</td><td>${new Date(input.createdAt).toLocaleString("de-DE")}</td></tr>`,
-    "</table>",
-    `<p><a href="${orderUrl}" style="display:inline-block;background:#c49a52;color:#111;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700">Auftrag öffnen</a></p>`,
-    "<p>GoldHelwah GmbH</p>",
-    "</div>",
-  ].join("");
+  const html = renderEmailLayout({
+    eyebrow: "Werkstatt",
+    greeting: "Guten Tag,",
+    locale: "de",
+    paragraphs: ["Ein neuer Werkstattauftrag ist eingegangen."],
+    primaryAction: { href: orderUrl, label: "Auftrag öffnen" },
+    rows: [
+      { label: "Auftragsreferenz", value: input.trackingNumber },
+      { label: "Produkt", value: input.productName },
+      { label: "Kunde", value: input.customerName || "Nicht angegeben" },
+      { label: "Eingegangen am", value: new Date(input.createdAt).toLocaleString("de-DE") },
+      { label: "Karat", value: input.productSpecifications.karat ?? "" },
+      { label: "Kundennotiz", value: input.customerNote?.trim() ?? "" },
+    ],
+    title: "Neuer Werkstattauftrag",
+  });
 
   const deliveries = Array.from(recipients).map((recipientEmail) =>
     sendTransactionalEmail({

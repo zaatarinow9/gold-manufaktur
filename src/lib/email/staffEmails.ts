@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import type { AppLocale } from "@/i18n/routing";
 import type { OrderDetailRecord } from "@/lib/db/orders";
+import { renderEmailLayout } from "@/lib/email/layout";
 
 /**
  * Emails sent to the team (workshop managers and their staff). They are
@@ -23,19 +24,8 @@ type StaffEmailContent = {
   subject: string;
 };
 
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
 async function renderStaffEmail(locale: AppLocale, content: StaffEmailContent) {
   const t = await getTranslations({ locale, namespace: "StaffEmail" });
-  const dir = locale === "ar" ? "rtl" : "ltr";
-  const align = dir === "rtl" ? "right" : "left";
   const rows = (content.rows ?? []).filter((row) => row.value.trim().length > 0);
 
   const text = [
@@ -52,38 +42,18 @@ async function renderStaffEmail(locale: AppLocale, content: StaffEmailContent) {
     .filter((line) => line !== null)
     .join("\n");
 
-  const rowsHtml = rows.length
-    ? `<table role="presentation" style="width:100%;border-collapse:collapse;margin:20px 0;font-size:14px">${rows
-        .map(
-          (row) =>
-            `<tr><td style="padding:8px 0;border-bottom:1px solid #eee2c8;color:#6b5a3a;width:40%;vertical-align:top;text-align:${align}">${escapeHtml(
-              row.label
-            )}</td><td style="padding:8px 0;border-bottom:1px solid #eee2c8;color:#16120b;font-weight:600;vertical-align:top;text-align:${align};white-space:pre-wrap">${escapeHtml(
-              row.value
-            )}</td></tr>`
-        )
-        .join("")}</table>`
-    : "";
-
-  const html = `<!doctype html><html lang="${locale}" dir="${dir}"><body style="margin:0;background:#f6f1e7;padding:24px 12px">
-<div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#16120b;line-height:1.6;text-align:${align}" dir="${dir}">
-<div style="background:#0f0d0a;padding:20px 28px;color:#e4c67f;font-size:15px;letter-spacing:.04em;font-weight:700">GoldHelwah</div>
-<div style="padding:28px">
-<p style="margin:0 0 14px;font-size:16px">${escapeHtml(content.greeting)}</p>
-${content.paragraphs.map((paragraph) => `<p style="margin:0 0 12px;font-size:15px">${escapeHtml(paragraph)}</p>`).join("")}
-${rowsHtml}
-${
-  content.ctaUrl
-    ? `<p style="margin:24px 0"><a href="${escapeHtml(content.ctaUrl)}" style="display:inline-block;background:#c49a52;color:#16120b;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700">${escapeHtml(
-        content.ctaLabel ?? content.ctaUrl
-      )}</a></p><p style="margin:0 0 12px;font-size:12px;color:#7a6c55">${escapeHtml(t("linkFallback"))}<br><a href="${escapeHtml(
-        content.ctaUrl
-      )}" style="color:#7a5b20;word-break:break-all">${escapeHtml(content.ctaUrl)}</a></p>`
-    : ""
-}
-${content.footnote ? `<p style="margin:16px 0 0;font-size:13px;color:#7a6c55">${escapeHtml(content.footnote)}</p>` : ""}
-<p style="margin:24px 0 0;font-size:14px;white-space:pre-line">${escapeHtml(t("signature"))}</p>
-</div></div></body></html>`;
+  const html = renderEmailLayout({
+    footnote: content.footnote,
+    greeting: content.greeting,
+    linkFallbackLabel: content.ctaUrl ? t("linkFallback") : undefined,
+    locale,
+    paragraphs: content.paragraphs,
+    preheader: content.paragraphs[0],
+    primaryAction: content.ctaUrl ? { href: content.ctaUrl, label: content.ctaLabel ?? content.ctaUrl } : undefined,
+    rows,
+    signature: t("signature"),
+    title: content.subject,
+  });
 
   return { html, subject: content.subject, text };
 }
