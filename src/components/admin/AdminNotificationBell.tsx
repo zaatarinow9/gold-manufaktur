@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { Bell, CheckCheck, ChevronRight, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 
 import {
   markAllNotificationsReadAction,
@@ -138,7 +139,9 @@ export function AdminNotificationBell({ locale, notifications }: Props) {
         </div>
       ) : null}
 
-      {toast ? (
+      {/* Portaled to <body>: the sticky top bar uses a backdrop filter, which
+          would otherwise pin this "fixed" card inside the bar. */}
+      {toast && typeof document !== "undefined" ? createPortal(
         <div className="admin-toast-in fixed bottom-5 end-5 z-[60] w-[min(22rem,calc(100vw-2.5rem))]" role="status" aria-live="polite">
           <div className="flex items-start gap-3 rounded-[0.9rem] border border-gold/30 bg-[#1c150d] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
             <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold-soft">
@@ -159,7 +162,7 @@ export function AdminNotificationBell({ locale, notifications }: Props) {
             </button>
           </div>
         </div>
-      ) : null}
+      , document.body) : null}
     </div>
   );
 }
