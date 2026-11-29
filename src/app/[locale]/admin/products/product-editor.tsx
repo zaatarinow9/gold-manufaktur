@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, Plus, Settings2, Trash2 } from "lucide-react";
+import { Check, ChevronDown, Plus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState, useTransition } from "react";
 
@@ -11,7 +11,6 @@ import { AdminImageUploader } from "@/components/admin/AdminImageUploader";
 import { AdminInput } from "@/components/admin/AdminInput";
 import { AdminSwitch } from "@/components/admin/AdminSwitch";
 import { AdminTranslationFields } from "@/components/admin/AdminTranslationFields";
-import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type {
   AdminCategoryRecord,
@@ -28,7 +27,7 @@ type ProductFormState = {
   isActive: boolean;
   isFeatured: boolean;
   name: LocalizedText;
-  optionGroupId: string;
+  requiresShowroomVisit: boolean;
   sku: string;
   slug: string;
   sortOrder: number;
@@ -53,7 +52,7 @@ export function createProductForm(
       isActive: true,
       isFeatured: false,
       name: emptyLocalized(),
-      optionGroupId: "",
+      requiresShowroomVisit: false,
       // Left empty on purpose: the server assigns the next free code.
       sku: "",
       slug: "",
@@ -70,7 +69,7 @@ export function createProductForm(
     isActive: product.isActive,
     isFeatured: product.isFeatured,
     name: { ...product.name },
-    optionGroupId: product.optionGroupId ?? "",
+    requiresShowroomVisit: product.requiresShowroomVisit,
     sku: product.sku,
     slug: product.slug,
     sortOrder: product.sortOrder,
@@ -80,7 +79,8 @@ export function createProductForm(
 
 type ProductEditorProps = {
   categories: AdminCategoryRecord[];
-  groups: AdminOptionGroupRecord[];
+  /** No longer used by the editor; per-product questions are retired. */
+  groups?: AdminOptionGroupRecord[];
   initialState: ProductFormState;
   locale: AppLocale;
   onClose: () => void;
@@ -91,7 +91,6 @@ type ProductEditorProps = {
 
 export function ProductEditor({
   categories,
-  groups,
   initialState,
   locale,
   onClose,
@@ -131,7 +130,6 @@ export function ProductEditor({
     });
   };
   const isNew = !form.id;
-  const selectedGroup = groups.find((group) => group.id === form.optionGroupId) ?? null;
   const advancedHasError = advancedFields.some((field) => errors[field]);
   const uploadFolder = useMemo(
     () => form.slug || form.sku || form.name.de || "catalog",
@@ -159,13 +157,11 @@ export function ProductEditor({
         isActive: form.isActive,
         isFeatured: form.isFeatured,
         name: form.name,
-        optionGroupId: form.optionGroupId || null,
-        optionSettings: selectedGroup
-          ? selectedGroup.options.map((option) => ({
-              isRequired: option.isRequired,
-              optionId: option.id,
-            }))
-          : [],
+        // Per-product questions are retired: every request asks for the
+        // karat and free-text details instead (see lib/orders/requestFields).
+        optionGroupId: null,
+        optionSettings: [],
+        requiresShowroomVisit: form.requiresShowroomVisit,
         sku: form.sku.trim(),
         slug: form.slug.trim(),
         sortOrder: Number.isFinite(form.sortOrder) ? Math.max(0, Math.round(form.sortOrder)) : 0,
@@ -341,47 +337,13 @@ export function ProductEditor({
         ) : null}
       </AdminFormSection>
 
-      <AdminFormSection title={t("customerTitle")} hint={t("customerHint")}>
-        <div className="grid gap-2" role="radiogroup" aria-label={t("customerTitle")}>
-          {[{ displayName: t("noOptionGroup"), id: "", options: [] as AdminOptionGroupRecord["options"] }, ...groups].map((group) => {
-            const selected = form.optionGroupId === group.id;
-            return (
-              <button
-                key={group.id || "none"}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                onClick={() => update("optionGroupId", group.id)}
-                className={`flex items-start gap-3 rounded-[0.75rem] border px-3.5 py-3 text-start transition ${
-                  selected ? "border-gold/50 bg-gold/[0.07]" : "border-white/[0.07] hover:border-white/15"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                    selected ? "border-gold bg-gold" : "border-white/30"
-                  }`}
-                >
-                  {selected ? <span className="h-1.5 w-1.5 rounded-full bg-[#1a1209]" /> : null}
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-medium text-foreground">{group.displayName}</span>
-                  <span className="mt-0.5 block text-xs text-muted">
-                    {group.id
-                      ? group.options.length > 0
-                        ? group.options.map((option) => option.displayLabel).join(", ")
-                        : t("optionGroupEmpty")
-                      : t("noOptionGroupHint")}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <Link href="/admin/options" className="admin-button admin-button-ghost admin-button-sm mt-3">
-          <Settings2 />
-          {t("manageQuestions")}
-        </Link>
+      <AdminFormSection title={t("orderTitle")} hint={t("orderHint")}>
+        <AdminSwitch
+          checked={form.requiresShowroomVisit}
+          onChange={(checked) => update("requiresShowroomVisit", checked)}
+          label={t("showroomLabel")}
+          description={t("showroomHint")}
+        />
       </AdminFormSection>
 
       <AdminFormSection title={t("visibilityTitle")}>

@@ -12,7 +12,6 @@ import {
   Package,
   PlusCircle,
   Settings2,
-  SlidersHorizontal,
   Users,
   Wrench,
 } from "lucide-react";
@@ -68,7 +67,6 @@ export const adminNavItems: AdminNavItem[] = [
   { group: "orders", href: "/admin/messages", icon: MessagesSquare, key: "messages", section: "messages" },
   { group: "catalog", href: "/admin/products", icon: Package, key: "products", section: "products" },
   { group: "catalog", href: "/admin/categories", icon: Layers3, key: "categories", section: "categories" },
-  { group: "catalog", href: "/admin/options", icon: SlidersHorizontal, key: "options", section: "options" },
   { group: "team", href: "/admin/team", icon: Users, key: "team", section: "team" },
   { group: "team", href: "/admin/employees", icon: Users, key: "employees", section: "employees" },
   { group: "team", href: "/admin/workshops", icon: Wrench, key: "workshops", section: "workshops" },

@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import clsx from "clsx";
-import { LoaderCircle, Send } from "lucide-react";
+import { LoaderCircle, Send, Store } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -15,67 +15,18 @@ import {
   type ContactInquiryInput,
 } from "@/lib/contact";
 import { LuxuryMedia } from "@/components/shared/LuxuryMedia";
+import {
+  formatKaratOption,
+  requestFieldKeys,
+  requestKaratValues,
+  type RequestKarat,
+} from "@/lib/orders/requestFields";
 
 type SubmissionState = "error" | "idle" | "success";
 
 type ContactFormProps = {
   product?: CatalogProduct | null;
 };
-
-type OptionFieldValue = boolean | number | string | string[];
-
-function normalizeFieldValue(type: string, value: OptionFieldValue): boolean | number | string | string[] | null {
-  if (type === "boolean") {
-    return value === true;
-  }
-
-  if (type === "multi_select") {
-    return Array.isArray(value) ? value : [];
-  }
-
-  if (type === "number") {
-    if (typeof value === "number") {
-      return Number.isFinite(value) ? value : null;
-    }
-
-    if (typeof value === "string" && value.trim()) {
-      const parsed = Number(value);
-      return Number.isFinite(parsed) ? parsed : null;
-    }
-
-    return null;
-  }
-
-  if (Array.isArray(value)) {
-    return value;
-  }
-
-  if (typeof value === "string") {
-    return value.trim();
-  }
-
-  return value ?? null;
-}
-
-function isMissingRequiredValue(type: string, value: OptionFieldValue | undefined) {
-  if (type === "boolean") {
-    return value !== true;
-  }
-
-  if (type === "multi_select") {
-    return !Array.isArray(value) || value.length === 0;
-  }
-
-  if (type === "number") {
-    if (typeof value === "number") {
-      return !Number.isFinite(value);
-    }
-
-    return typeof value !== "string" || value.trim().length === 0;
-  }
-
-  return typeof value !== "string" || value.trim().length === 0;
-}
 
 
 type FieldShellProps = {
@@ -112,8 +63,8 @@ export function ContactForm({ product }: ContactFormProps) {
   const shop = useTranslations("Shop.card");
   const locale = useLocale();
   const [submissionState, setSubmissionState] = useState<SubmissionState>("idle");
-  const [optionValues, setOptionValues] = useState<Record<string, OptionFieldValue>>({});
-  const [optionErrors, setOptionErrors] = useState<Record<string, string>>({});
+  const [karat, setKarat] = useState<RequestKarat | "">("");
+  const [karatError, setKaratError] = useState<string | null>(null);
 
   const defaultMessage = useMemo(
     () => (product ? t("productDefaultMessage") : contactInquiryDefaults.message),
@@ -137,29 +88,27 @@ export function ContactForm({ product }: ContactFormProps) {
     resolver: zodResolver(contactInquirySchema),
   });
 
-  const productOptions = product?.optionGroup?.options ?? [];
-
   const onValid = async (values: ContactInquiryInput) => {
     setSubmissionState("idle");
-    setOptionErrors({});
+    setKaratError(null);
 
-    if (productOptions.length > 0) {
-      const nextOptionErrors = Object.fromEntries(
-        productOptions.flatMap((field) => {
-          if (!field.isRequired || !isMissingRequiredValue(field.type, optionValues[field.id])) {
-            return [];
-          }
-
-          return [[field.id, t("requiredField")]];
-        })
-      );
-
-      if (Object.keys(nextOptionErrors).length > 0) {
-        setOptionErrors(nextOptionErrors);
-        setSubmissionState("error");
-        return;
-      }
+    if (product && !karat) {
+      setKaratError(t("karatRequired"));
+      setSubmissionState("error");
+      document.getElementById("karat")?.focus();
+      return;
     }
+
+    // Labels stay German: they are read by the staff in the request e-mail
+    // and the dashboard, whatever language the visitor uses.
+    const requestValues = product
+      ? [
+          { key: requestFieldKeys.karat, label: "Karat", type: "select", value: karat },
+          ...(product.requiresShowroomVisit
+            ? [{ key: requestFieldKeys.showroomVisit, label: "Nur im Showroom bestellbar", type: "boolean", value: true }]
+            : []),
+        ]
+      : [];
 
     try {
       const response = await fetch("/api/contact", {
@@ -170,12 +119,7 @@ export function ContactForm({ product }: ContactFormProps) {
         body: JSON.stringify({
           ...values,
           locale,
-          optionValues: productOptions.map((field) => ({
-            key: field.key,
-            label: field.label,
-            type: field.type,
-            value: normalizeFieldValue(field.type, optionValues[field.id] ?? ""),
-          })),
+          optionValues: requestValues,
           productSnapshot: product
             ? {
                 categoryName: product.categoryName,
@@ -217,8 +161,7 @@ export function ContactForm({ product }: ContactFormProps) {
         ...contactInquiryDefaults,
         message: defaultMessage,
       });
-      setOptionValues({});
-      setOptionErrors({});
+      setKarat("");
       setSubmissionState("success");
     } catch {
       setSubmissionState("error");
@@ -232,134 +175,6 @@ export function ContactForm({ product }: ContactFormProps) {
           value?.message ? [[field, String(value.message)]] : []
         )
       )
-    );
-  };
-
-  const clearOptionError = (fieldId: string) =>
-    setOptionErrors((current) => {
-      const next = { ...current };
-      delete next[fieldId];
-      return next;
-    });
-
-  const setOptionValue = (fieldId: string, value: OptionFieldValue) => {
-    clearOptionError(fieldId);
-    setOptionValues((current) => ({ ...current, [fieldId]: value }));
-  };
-
-  const renderOptionField = (field: (typeof productOptions)[number]) => {
-    const errorText = optionErrors[field.id];
-    const hint = field.helpText || undefined;
-    const optionalLabel = field.isRequired ? undefined : t("optional");
-    const currentValue = optionValues[field.id];
-    const invalid = Boolean(errorText);
-
-    if (field.type === "textarea") {
-      return (
-        <FieldShell key={field.id} label={field.label} hint={hint} error={errorText} optionalLabel={optionalLabel}>
-          <textarea
-            className="site-form-control resize-y"
-            rows={4}
-            aria-invalid={invalid}
-            value={typeof currentValue === "string" ? currentValue : ""}
-            placeholder={field.placeholder}
-            onChange={(event) => setOptionValue(field.id, event.target.value)}
-          />
-        </FieldShell>
-      );
-    }
-
-    if (field.type === "select") {
-      return (
-        <FieldShell key={field.id} label={field.label} hint={hint} error={errorText} optionalLabel={optionalLabel}>
-          <select
-            className="site-form-control"
-            aria-invalid={invalid}
-            value={typeof currentValue === "string" ? currentValue : ""}
-            onChange={(event) => setOptionValue(field.id, event.target.value)}
-          >
-            <option value="">{field.placeholder || "–"}</option>
-            {field.values.map((value) => (
-              <option key={`${field.id}-${value.value}`} value={value.value}>
-                {value.label}
-              </option>
-            ))}
-          </select>
-        </FieldShell>
-      );
-    }
-
-    if (field.type === "multi_select") {
-      const selectedValues = Array.isArray(currentValue) ? currentValue : [];
-      return (
-        <FieldShell key={field.id} as="div" label={field.label} hint={hint} error={errorText} optionalLabel={optionalLabel}>
-          <div className="flex flex-wrap gap-2">
-            {field.values.map((value) => {
-              const isChecked = selectedValues.includes(value.value);
-              return (
-                <label
-                  key={`${field.id}-${value.value}`}
-                  className={clsx(
-                    "inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-sm transition",
-                    isChecked
-                      ? "border-gold bg-gold/15 text-foreground"
-                      : "border-[var(--border-strong)] text-muted hover:text-foreground"
-                  )}
-                >
-                  <input
-                    type="checkbox"
-                    className="sr-only"
-                    checked={isChecked}
-                    onChange={(event) =>
-                      setOptionValue(
-                        field.id,
-                        event.target.checked
-                          ? [...selectedValues, value.value]
-                          : selectedValues.filter((item) => item !== value.value)
-                      )
-                    }
-                  />
-                  {value.label}
-                </label>
-              );
-            })}
-          </div>
-        </FieldShell>
-      );
-    }
-
-    if (field.type === "boolean") {
-      return (
-        <div key={field.id} className="site-field">
-          <label className="flex cursor-pointer items-start gap-3 text-foreground">
-            <input
-              type="checkbox"
-              className="mt-1 h-4 w-4 shrink-0 accent-[var(--gold)]"
-              checked={currentValue === true}
-              onChange={(event) => setOptionValue(field.id, event.target.checked)}
-            />
-            <span>
-              <span className="site-field-label block">{field.label}</span>
-              {hint ? <span className="site-field-hint block">{hint}</span> : null}
-            </span>
-          </label>
-          {errorText ? <span role="alert" className="site-field-error">{errorText}</span> : null}
-        </div>
-      );
-    }
-
-    return (
-      <FieldShell key={field.id} label={field.label} hint={hint} error={errorText} optionalLabel={optionalLabel}>
-        <input
-          className="site-form-control"
-          aria-invalid={invalid}
-          type={field.type === "number" ? "number" : field.type === "date" ? "date" : "text"}
-          inputMode={field.type === "number" ? "decimal" : undefined}
-          value={typeof currentValue === "number" ? String(currentValue) : typeof currentValue === "string" ? currentValue : ""}
-          placeholder={field.placeholder}
-          onChange={(event) => setOptionValue(field.id, event.target.value)}
-        />
-      </FieldShell>
     );
   };
 
@@ -389,11 +204,34 @@ export function ContactForm({ product }: ContactFormProps) {
           </div>
         )}
 
-        {productOptions.length > 0 ? (
-          <fieldset className="space-y-5">
-            <legend className="mb-4 font-semibold text-foreground">{t("optionsTitle")}</legend>
-            <div className="grid gap-5 md:grid-cols-2">{productOptions.map(renderOptionField)}</div>
-          </fieldset>
+        {product?.requiresShowroomVisit ? (
+          <p className="flex items-start gap-3 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm leading-6 text-foreground">
+            <Store className="mt-0.5 h-4 w-4 shrink-0 text-gold-soft" />
+            {t("showroomNotice")}
+          </p>
+        ) : null}
+
+        {product ? (
+          <FieldShell label={t("karatLabel")} error={karatError} errorId="karat-error">
+            <select
+              id="karat"
+              className="site-form-control"
+              value={karat}
+              aria-invalid={Boolean(karatError)}
+              aria-describedby={karatError ? "karat-error" : undefined}
+              onChange={(event) => {
+                setKarat(event.target.value as RequestKarat | "");
+                setKaratError(null);
+              }}
+            >
+              <option value="">{t("karatPlaceholder")}</option>
+              {requestKaratValues.map((value) => (
+                <option key={value} value={value}>
+                  {formatKaratOption(value, t("karatUnit"))}
+                </option>
+              ))}
+            </select>
+          </FieldShell>
         ) : null}
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -438,13 +276,18 @@ export function ContactForm({ product }: ContactFormProps) {
           />
         </FieldShell>
 
-        <FieldShell label={t("fields.message")} error={fieldError("message")} errorId="message-error">
+        <FieldShell
+          label={product ? t("detailsLabel") : t("fields.message")}
+          hint={product ? t("detailsHint") : undefined}
+          error={fieldError("message")}
+          errorId="message-error"
+        >
           <textarea
             {...register("message")}
             id="message"
             className="site-form-control resize-y"
             rows={6}
-            placeholder={t("placeholders.message")}
+            placeholder={product ? t("detailsPlaceholder") : t("placeholders.message")}
             aria-describedby={errors.message ? "message-error" : undefined}
             aria-invalid={Boolean(errors.message)}
           />

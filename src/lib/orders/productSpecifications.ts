@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import type { Json } from "@/lib/supabase/types";
 
-export const jewelryKaratValues = ["14", "18", "21"] as const;
+export const jewelryKaratValues = ["14", "18", "21", "22"] as const;
 export const nameCustomizationLanguageValues = ["ar", "en"] as const;
 
 export type JewelryKarat = (typeof jewelryKaratValues)[number];

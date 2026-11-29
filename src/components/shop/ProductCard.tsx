@@ -32,6 +32,9 @@ export function ProductCard({ categoryName, onOpen, product }: ProductCardProps)
       {product.supportsNameCustomization ? (
         <span className="mt-1.5 block text-[0.8125rem] text-gold-soft">{t("personalization")}</span>
       ) : null}
+      {product.requiresShowroomVisit ? (
+        <span className="mt-1.5 block text-[0.8125rem] text-gold-soft">{t("showroomOnly")}</span>
+      ) : null}
     </button>
   );
 }

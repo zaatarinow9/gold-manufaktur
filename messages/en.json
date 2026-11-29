@@ -327,7 +327,8 @@
     },
     "card": {
       "cta": "Details",
-      "personalization": "Custom name available"
+      "personalization": "Custom name available",
+      "showroomOnly": "Order in the showroom only"
     },
     "modal": {
       "close": "Close",
@@ -340,7 +341,9 @@
       "backCta": "Back",
       "callCta": "Call",
       "noteTitle": "What happens next",
-      "note": "Send your request – we’ll come back to you with weight, price and making time."
+      "note": "Send your request – we’ll come back to you with weight, price and making time.",
+      "showroomTitle": "Order in the showroom only",
+      "showroomText": "We go through this piece with you in person in our showroom before ordering it from the workshop. Send us a request and we’ll arrange an appointment."
     }
   },
   "Contact": {
@@ -398,7 +401,15 @@
       "requiredField": "Please complete this field.",
       "productDefaultMessage": "I am interested in this piece and would like more information.",
       "optional": "optional",
-      "allRequired": "All fields are required."
+      "allRequired": "All fields are required.",
+      "karatLabel": "Karat",
+      "karatPlaceholder": "Please choose",
+      "karatUnit": "karat",
+      "karatRequired": "Please choose the karat.",
+      "detailsLabel": "Details & wishes",
+      "detailsHint": "Everything we should know about your piece.",
+      "detailsPlaceholder": "For example: engrave the name “Lina”, with a small stone, length about 45 cm",
+      "showroomNotice": "This piece can only be ordered after a personal talk in our showroom. We’ll get in touch to arrange an appointment."
     },
     "location": {
       "eyebrow": "Location",
@@ -1629,7 +1640,11 @@
       "customerHint": "Questions asked when someone requests this product – e.g. a name to engrave or the karat.",
       "noOptionGroupHint": "The customer only sends their name, contact and a message.",
       "manageQuestions": "Edit questions",
-      "saveAndNext": "Save & add next"
+      "saveAndNext": "Save & add next",
+      "orderTitle": "Ordering",
+      "orderHint": "Every request asks for the karat (14, 18, 21 or 22) and free-text details.",
+      "showroomLabel": "Order in the showroom only",
+      "showroomHint": "The customer has to come to the showroom to order; the shop says so."
     },
     "categoriesPage": {
       "title": "Categories",
@@ -1912,8 +1927,8 @@
       "emailUpdatesHint": "Updates are only sent when a valid customer email address is provided.",
       "internalNote": "Internal note",
       "noOptionGroup": "No custom options are assigned to this product.",
-      "optionDetailsDescription": "Only fields from the selected product's assigned option group appear here.",
-      "optionDetailsTitle": "Product options",
+      "optionDetailsDescription": "Karat and details go to the workshop with the order.",
+      "optionDetailsTitle": "Specification",
       "optionRequired": "Please complete this required field.",
       "previewCategory": "Category",
       "previewGroup": "Option group",
@@ -1929,7 +1944,14 @@
       "productRequired": "Please choose a product first.",
       "emailInvalid": "Please enter a valid email address.",
       "customerNameRequired": "Please enter the customer's name.",
-      "quantityInvalid": "Please enter a valid quantity."
+      "quantityInvalid": "Please enter a valid quantity.",
+      "karatLabel": "Karat",
+      "karatPlaceholder": "Choose karat",
+      "karatUnit": "karat",
+      "detailsLabel": "Details for the workshop",
+      "detailsHint": "In your own words: everything the workshop needs to know for this piece.",
+      "detailsPlaceholder": "For example: engrave “Lina” in Arabic script, with a diamond, length 45 cm",
+      "showroomOnly": "This piece is only ordered after a talk in the showroom."
     },
     "orderCard": {
       "archiveConfirm": "Do you want to archive this order?",

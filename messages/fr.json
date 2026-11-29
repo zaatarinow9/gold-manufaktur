@@ -327,7 +327,8 @@
     },
     "card": {
       "cta": "Détails",
-      "personalization": "Prénom personnalisable"
+      "personalization": "Prénom personnalisable",
+      "showroomOnly": "Commande en boutique uniquement"
     },
     "modal": {
       "close": "Fermer",
@@ -340,7 +341,9 @@
       "backCta": "Retour",
       "callCta": "Appeler",
       "noteTitle": "La suite",
-      "note": "Envoyez votre demande : nous revenons vers vous avec le poids, le prix et le délai de fabrication."
+      "note": "Envoyez votre demande : nous revenons vers vous avec le poids, le prix et le délai de fabrication.",
+      "showroomTitle": "Commande en boutique uniquement",
+      "showroomText": "Nous définissons cette pièce avec vous en personne dans notre showroom avant de la commander à l’atelier. Envoyez-nous une demande et nous fixerons un rendez-vous."
     }
   },
   "Contact": {
@@ -398,7 +401,15 @@
       "requiredField": "Veuillez remplir ce champ.",
       "productDefaultMessage": "Cette pièce m’intéresse et je souhaite recevoir plus d’informations.",
       "optional": "facultatif",
-      "allRequired": "Tous les champs sont obligatoires."
+      "allRequired": "Tous les champs sont obligatoires.",
+      "karatLabel": "Carat",
+      "karatPlaceholder": "Veuillez choisir",
+      "karatUnit": "carats",
+      "karatRequired": "Veuillez choisir le carat.",
+      "detailsLabel": "Détails et souhaits",
+      "detailsHint": "Tout ce que nous devons savoir sur votre pièce.",
+      "detailsPlaceholder": "Par exemple : graver le prénom « Lina », avec une petite pierre, longueur env. 45 cm",
+      "showroomNotice": "Cette pièce ne peut être commandée qu’après un entretien dans notre showroom. Nous vous contacterons pour fixer un rendez-vous."
     },
     "location": {
       "eyebrow": "Adresse",
@@ -1629,7 +1640,11 @@
       "customerHint": "Questions posées lors d’une demande pour ce produit, par ex. le prénom à graver ou le carat.",
       "noOptionGroupHint": "Le client envoie seulement son nom, ses coordonnées et un message.",
       "manageQuestions": "Modifier les questions",
-      "saveAndNext": "Enregistrer et suivant"
+      "saveAndNext": "Enregistrer et suivant",
+      "orderTitle": "Ordering",
+      "orderHint": "Every request asks for the karat (14, 18, 21 or 22) and free-text details.",
+      "showroomLabel": "Order in the showroom only",
+      "showroomHint": "The customer has to come to the showroom to order; the shop says so."
     },
     "categoriesPage": {
       "title": "Catégories",
@@ -1912,8 +1927,8 @@
       "emailUpdatesHint": "Les mises à jour ne sont envoyées que si une adresse e-mail valide est saisie.",
       "internalNote": "Note interne",
       "noOptionGroup": "Aucune information supplémentaire n’est requise pour ce produit.",
-      "optionDetailsDescription": "Seules les questions associées au produit choisi apparaissent ici.",
-      "optionDetailsTitle": "Options produit",
+      "optionDetailsDescription": "Karat and details go to the workshop with the order.",
+      "optionDetailsTitle": "Specification",
       "optionRequired": "Veuillez remplir ce champ obligatoire.",
       "previewCategory": "Catégorie",
       "previewGroup": "Options produit",
@@ -1929,7 +1944,14 @@
       "productRequired": "Veuillez d’abord choisir un produit.",
       "emailInvalid": "Veuillez saisir une adresse e-mail valide.",
       "customerNameRequired": "Veuillez saisir le nom du client.",
-      "quantityInvalid": "Veuillez saisir une quantité valide."
+      "quantityInvalid": "Veuillez saisir une quantité valide.",
+      "karatLabel": "Karat",
+      "karatPlaceholder": "Choose karat",
+      "karatUnit": "karat",
+      "detailsLabel": "Details for the workshop",
+      "detailsHint": "In your own words: everything the workshop needs to know for this piece.",
+      "detailsPlaceholder": "For example: engrave “Lina” in Arabic script, with a diamond, length 45 cm",
+      "showroomOnly": "This piece is only ordered after a talk in the showroom."
     },
     "orderCard": {
       "archiveConfirm": "Voulez-vous archiver cette commande ?",

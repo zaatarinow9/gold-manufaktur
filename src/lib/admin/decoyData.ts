@@ -745,6 +745,7 @@ export function getDecoyAdminProducts(locale: AppLocale): AdminProductRecord[] {
           : resolveLocalizedText(decoyGroupNames.finish, locale),
       optionIds: optionSettings.map((option) => option.id),
       optionSettings,
+      requiresShowroomVisit: false,
       sku: product.sku,
       slug: product.slug,
       sortOrder: product.sortOrder,

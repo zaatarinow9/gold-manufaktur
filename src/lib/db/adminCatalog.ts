@@ -66,6 +66,8 @@ export type AdminProductRecord = {
   optionGroupName: string;
   optionCount: number;
   optionIds: string[];
+  /** The piece can only be ordered after a visit to the showroom. */
+  requiresShowroomVisit: boolean;
   optionSettings: Array<{
     displayLabel: string;
     groupKey: string;
@@ -215,6 +217,7 @@ export const productInputSchema = z.object({
       })
   )
   .default([]),
+  requiresShowroomVisit: z.boolean().default(false),
   // Empty means "assign automatically" (new products) or "keep" (updates).
   sku: z.string().trim().max(120).optional().default(""),
   slug: optionalSlugSchema,
@@ -561,6 +564,7 @@ function toProductInsert(input: ProductInput | ProductUpdateInput) {
     name_tr: nullableText(name.tr),
     name_ku: nullableText(name.ku),
     option_group_id: input.optionGroupId,
+    requires_showroom_visit: input.requiresShowroomVisit,
     sku: input.sku,
     slug: input.slug,
     sort_order: input.sortOrder,
@@ -1060,6 +1064,7 @@ export async function getAdminProducts(
       optionCount: optionSettings.length,
       optionIds,
       optionSettings,
+      requiresShowroomVisit: product.requires_showroom_visit === true,
       sku: product.sku,
       slug: product.slug,
       sortOrder: product.sort_order,
@@ -1715,6 +1720,7 @@ export async function duplicateProduct(productId: string) {
       isRequired: option.is_required,
       optionId: option.option_id,
     })),
+    requiresShowroomVisit: product.requires_showroom_visit === true,
     sku: await generateNextSku(),
     slug: await generateDuplicateSlug(product.slug),
     sortOrder: product.sort_order + 1,

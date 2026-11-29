@@ -297,15 +297,9 @@ async function hydratePublicProducts(
   const categoryIds = [
     ...new Set(products.map((product) => product.category_id).filter(Boolean)),
   ] as string[];
-  const optionGroupIds = capabilities.productsOptionGroupId
-    ? [
-        ...new Set(
-          products
-            .map((product) => getProductOptionGroupId(product))
-            .filter(Boolean)
-        ),
-      ] as string[]
-    : [];
+  // Per-product questions are retired; every request asks for the karat and
+  // free-text details instead, so no option groups are loaded any more.
+  const optionGroupIds: string[] = [];
   let categoryQuery = categoryIds.length > 0
     ? supabase
         .from("categories")
@@ -347,9 +341,7 @@ async function hydratePublicProducts(
     const categoryName = category
       ? getLocalizedValue(category, "name", locale)
       : "";
-    const optionGroup = capabilities.productsOptionGroupId
-      ? optionGroupMap.get(getProductOptionGroupId(product) ?? "") ?? null
-      : null;
+    const optionGroup = optionGroupMap.get(getProductOptionGroupId(product) ?? "") ?? null;
 
     return [{
       categoryId: product.category_id,
@@ -362,6 +354,7 @@ async function hydratePublicProducts(
       isFeatured: product.is_featured,
       name: getLocalizedValue(product, "name", locale),
       optionGroup,
+      requiresShowroomVisit: product.requires_showroom_visit === true,
       shortDescription:
         getLocalizedValue(product, "description", locale) ||
         getLocalizedValue(product, "name", locale),

@@ -18,6 +18,8 @@ export type CatalogProduct = {
   isFeatured: boolean;
   name: string;
   optionGroup: CatalogProductOptionGroup | null;
+  /** The piece can only be ordered after a visit to the showroom. */
+  requiresShowroomVisit: boolean;
   shortDescription: string;
   sku: string;
   slug: string;

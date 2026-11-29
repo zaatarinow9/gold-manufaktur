@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { MessageCircle, Phone, X } from "lucide-react";
+import { MessageCircle, Phone, Store, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
@@ -113,10 +113,20 @@ export function ProductGalleryModal({ category, onClose, product }: ProductGalle
               </ul>
             ) : null}
 
-            <div className="mt-6 border-t border-[var(--border)] pt-5">
-              <p className="font-medium text-foreground">{t("modal.noteTitle")}</p>
-              <p className="mt-1 text-[0.9375rem] leading-7 text-muted">{t("modal.note")}</p>
-            </div>
+            {product.requiresShowroomVisit ? (
+              <div className="mt-6 flex items-start gap-3 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3.5">
+                <Store className="mt-0.5 h-5 w-5 shrink-0 text-gold-soft" />
+                <div>
+                  <p className="font-medium text-foreground">{t("modal.showroomTitle")}</p>
+                  <p className="mt-1 text-[0.9375rem] leading-7 text-muted">{t("modal.showroomText")}</p>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-6 border-t border-[var(--border)] pt-5">
+                <p className="font-medium text-foreground">{t("modal.noteTitle")}</p>
+                <p className="mt-1 text-[0.9375rem] leading-7 text-muted">{t("modal.note")}</p>
+              </div>
+            )}
 
             <div className="mt-auto grid grid-cols-2 gap-3 pt-7">
               <Link href={`/contact?product=${encodeURIComponent(product.slug)}`} className="gold-button col-span-2">

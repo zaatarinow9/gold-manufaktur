@@ -21,11 +21,17 @@ import {
 import type {
   AdminOptionGroupRecord,
   AdminProductRecord,
-  LocalizedText,
 } from "@/lib/db/adminCatalog";
+import {
+  formatKaratOption,
+  isRequestKarat,
+  requestFieldKeys,
+  requestKaratValues,
+} from "@/lib/orders/requestFields";
 
 type NewOrderClientProps = {
-  groups: AdminOptionGroupRecord[];
+  /** No longer used: per-product questions are retired. */
+  groups?: AdminOptionGroupRecord[];
   locale: AppLocale;
   preselectedProductId?: string;
   products: AdminProductRecord[];
@@ -74,16 +80,6 @@ function getInitialCategoryId(products: AdminProductRecord[], productId: string)
   return "all";
 }
 
-function resolveLocalizedText(fields: LocalizedText, locale: AppLocale) {
-  const preferred = fields[locale].trim();
-
-  if (preferred.length > 0) {
-    return preferred;
-  }
-
-  return fields.de.trim();
-}
-
 function useNewOrderUiCopy() {
   const t = useTranslations("Admin.newOrderPage");
 
@@ -99,6 +95,13 @@ function useNewOrderUiCopy() {
     optionDetailsDescription: t("optionDetailsDescription"),
     optionDetailsTitle: t("optionDetailsTitle"),
     optionRequired: t("optionRequired"),
+    detailsHint: t("detailsHint"),
+    detailsLabel: t("detailsLabel"),
+    detailsPlaceholder: t("detailsPlaceholder"),
+    karatLabel: t("karatLabel"),
+    karatPlaceholder: t("karatPlaceholder"),
+    karatUnit: t("karatUnit"),
+    showroomOnly: t("showroomOnly"),
     previewCategory: t("previewCategory"),
     previewGroup: t("previewGroup"),
     previewSku: t("previewSku"),
@@ -188,7 +191,6 @@ function formatProductLabel(product: AdminProductRecord) {
 }
 
 export function NewOrderClient({
-  groups,
   locale,
   preselectedProductId,
   products,
@@ -253,28 +255,41 @@ export function NewOrderClient({
 
   const selectedProduct =
     products.find((product) => product.id === productId) ?? filteredProducts[0] ?? null;
-  const selectedGroup =
-    selectedProduct?.optionGroupId
-      ? groups.find((group) => group.id === selectedProduct.optionGroupId) ?? null
-      : null;
-  const productOptions = useMemo<OrderFormOptionField[]>(() => {
-    if (!selectedGroup) {
-      return [];
-    }
-
-    return selectedGroup.options.map((field) => ({
-      groupKey: field.groupKey,
-      groupName: selectedGroup.displayName,
-      helpText: resolveLocalizedText(field.helpText, locale),
-      id: field.id,
-      isRequired: field.isRequired,
-      key: field.key,
-      label: field.displayLabel,
-      placeholder: resolveLocalizedText(field.placeholder, locale),
-      type: field.type,
-      values: field.values,
-    }));
-  }, [locale, selectedGroup]);
+  // Every workshop order asks the same two things: the karat and free-text
+  // details (name to engrave, stones, length …). Both travel to the workshop
+  // with the order.
+  const productOptions = useMemo<OrderFormOptionField[]>(
+    () => [
+      {
+        groupKey: "request",
+        groupName: "",
+        helpText: "",
+        id: requestFieldKeys.karat,
+        isRequired: true,
+        key: requestFieldKeys.karat,
+        label: uiCopy.karatLabel,
+        placeholder: uiCopy.karatPlaceholder,
+        type: "select",
+        values: requestKaratValues.map((karat) => ({
+          label: formatKaratOption(karat, uiCopy.karatUnit),
+          value: karat,
+        })),
+      },
+      {
+        groupKey: "request",
+        groupName: "",
+        helpText: uiCopy.detailsHint,
+        id: requestFieldKeys.details,
+        isRequired: false,
+        key: requestFieldKeys.details,
+        label: uiCopy.detailsLabel,
+        placeholder: uiCopy.detailsPlaceholder,
+        type: "textarea",
+        values: [],
+      },
+    ],
+    [uiCopy.detailsHint, uiCopy.detailsLabel, uiCopy.detailsPlaceholder, uiCopy.karatLabel, uiCopy.karatPlaceholder, uiCopy.karatUnit]
+  );
   const optionSummaryRows = useMemo(
     () =>
       productOptions
@@ -385,7 +400,9 @@ export function NewOrderClient({
         productSku: selectedProduct.sku,
         productSlug: selectedProduct.slug,
         productSpecifications: {
-          karat: null,
+          karat: isRequestKarat(optionValues[requestFieldKeys.karat])
+            ? (optionValues[requestFieldKeys.karat] as (typeof requestKaratValues)[number])
+            : null,
           nameCustomization: {
             enabled: false,
             language: null,
@@ -592,12 +609,15 @@ export function NewOrderClient({
           </AdminCard>
 
           <AdminCard
-            title={selectedGroup?.displayName || uiCopy.optionDetailsTitle}
+            title={uiCopy.optionDetailsTitle}
             description={uiCopy.optionDetailsDescription}
           >
-            {selectedProduct && productOptions.length === 0 ? (
-              <p className="text-sm text-muted">{uiCopy.noOptionGroup}</p>
-            ) : (
+            {selectedProduct?.requiresShowroomVisit ? (
+              <p className="mb-4 rounded-[0.85rem] border border-gold/25 bg-gold/10 px-4 py-3 text-sm text-foreground">
+                {uiCopy.showroomOnly}
+              </p>
+            ) : null}
+            {(
               <div className="grid gap-4 xl:grid-cols-2">
                 {productOptions.map((field) => {
                   const errorText = fieldErrors[field.id];
@@ -856,12 +876,6 @@ export function NewOrderClient({
                     </span>
                   </div>
                   <div className="flex items-start justify-between gap-4">
-                    <span className="text-muted">{uiCopy.previewGroup}</span>
-                    <span className="text-end text-foreground">
-                      {selectedGroup?.displayName || t("common.notProvided")}
-                    </span>
-                  </div>
-                  <div className="flex items-start justify-between gap-4">
                     <span className="text-muted">{t("newOrder.fields.quantity")}</span>
                     <span className="text-end text-foreground">{quantity}</span>
                   </div>
@@ -879,9 +893,7 @@ export function NewOrderClient({
                     <div className="flex items-start justify-between gap-4">
                       <span className="text-muted">{uiCopy.previewValues}</span>
                       <span className="text-end text-foreground">
-                        {productOptions.length === 0
-                          ? uiCopy.noOptionGroup
-                          : t("common.notProvided")}
+                        {t("common.notProvided")}
                       </span>
                     </div>
                   )}

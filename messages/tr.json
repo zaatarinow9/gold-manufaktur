@@ -327,7 +327,8 @@
     },
     "card": {
       "cta": "Detaylar",
-      "personalization": "İsim kişiselleştirme mümkün"
+      "personalization": "İsim kişiselleştirme mümkün",
+      "showroomOnly": "Sadece mağazada sipariş"
     },
     "modal": {
       "close": "Kapat",
@@ -340,7 +341,9 @@
       "backCta": "Geri",
       "callCta": "Ara",
       "noteTitle": "Sonraki adım",
-      "note": "Talebinizi gönderin; ağırlık, fiyat ve işçilik süresiyle size dönelim."
+      "note": "Talebinizi gönderin; ağırlık, fiyat ve işçilik süresiyle size dönelim.",
+      "showroomTitle": "Sadece mağazada sipariş",
+      "showroomText": "Bu parçayı atölyeye sipariş vermeden önce mağazamızda sizinle yüz yüze konuşuyoruz. Bize bir talep gönderin, randevu ayarlayalım."
     }
   },
   "Contact": {
@@ -398,7 +401,15 @@
       "requiredField": "Lütfen bu alanı doldurun.",
       "productDefaultMessage": "Bu parçayla ilgileniyorum ve daha fazla bilgi almak istiyorum.",
       "optional": "isteğe bağlı",
-      "allRequired": "Tüm alanlar zorunludur."
+      "allRequired": "Tüm alanlar zorunludur.",
+      "karatLabel": "Ayar",
+      "karatPlaceholder": "Lütfen seçin",
+      "karatUnit": "ayar",
+      "karatRequired": "Lütfen ayarı seçin.",
+      "detailsLabel": "Detaylar ve istekler",
+      "detailsHint": "Parçanız hakkında bilmemiz gereken her şey.",
+      "detailsPlaceholder": "Örneğin: “Lina” ismi yazılsın, küçük bir taşla, uzunluk yaklaşık 45 cm",
+      "showroomNotice": "Bu parça yalnızca mağazamızda yüz yüze görüştükten sonra sipariş edilebilir. Randevu için sizinle iletişime geçeceğiz."
     },
     "location": {
       "eyebrow": "Konum",
@@ -1629,7 +1640,11 @@
       "customerHint": "Bu ürün talep edilirken sorulan sorular; örneğin gravür için isim veya ayar.",
       "noOptionGroupHint": "Müşteri yalnızca adını, iletişim bilgisini ve mesajını gönderir.",
       "manageQuestions": "Soruları düzenle",
-      "saveAndNext": "Kaydet ve sonrakini ekle"
+      "saveAndNext": "Kaydet ve sonrakini ekle",
+      "orderTitle": "Ordering",
+      "orderHint": "Every request asks for the karat (14, 18, 21 or 22) and free-text details.",
+      "showroomLabel": "Order in the showroom only",
+      "showroomHint": "The customer has to come to the showroom to order; the shop says so."
     },
     "categoriesPage": {
       "title": "Kategoriler",
@@ -1912,8 +1927,8 @@
       "emailUpdatesHint": "Bildirimler yalnızca geçerli bir e-posta adresi girildiğinde gönderilir.",
       "internalNote": "İç not",
       "noOptionGroup": "Bu ürün için ek bilgi gerekmiyor.",
-      "optionDetailsDescription": "Burada yalnızca seçilen ürüne ait sorular görünür.",
-      "optionDetailsTitle": "Ürün seçenekleri",
+      "optionDetailsDescription": "Karat and details go to the workshop with the order.",
+      "optionDetailsTitle": "Specification",
       "optionRequired": "Lütfen bu zorunlu alanı doldurun.",
       "previewCategory": "Kategori",
       "previewGroup": "Ürün seçenekleri",
@@ -1929,7 +1944,14 @@
       "productRequired": "Lütfen önce bir ürün seçin.",
       "emailInvalid": "Lütfen geçerli bir e-posta adresi girin.",
       "customerNameRequired": "Lütfen müşterinin adını girin.",
-      "quantityInvalid": "Lütfen geçerli bir miktar girin."
+      "quantityInvalid": "Lütfen geçerli bir miktar girin.",
+      "karatLabel": "Karat",
+      "karatPlaceholder": "Choose karat",
+      "karatUnit": "karat",
+      "detailsLabel": "Details for the workshop",
+      "detailsHint": "In your own words: everything the workshop needs to know for this piece.",
+      "detailsPlaceholder": "For example: engrave “Lina” in Arabic script, with a diamond, length 45 cm",
+      "showroomOnly": "This piece is only ordered after a talk in the showroom."
     },
     "orderCard": {
       "archiveConfirm": "Bu sipariş arşivlensin mi?",

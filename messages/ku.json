@@ -327,7 +327,8 @@
     },
     "card": {
       "cta": "Hûrgulî",
-      "personalization": "Navê taybet heye"
+      "personalization": "Navê taybet heye",
+      "showroomOnly": "Tenê li pêşangehê tê siparîşkirin"
     },
     "modal": {
       "close": "Bigire",
@@ -340,7 +341,9 @@
       "backCta": "Vegere",
       "callCta": "Bigere",
       "noteTitle": "Paşê çi dibe",
-      "note": "Daxwaza xwe bişînin – em ê bi giranî, buha û dema çêkirinê vegerin ba we."
+      "note": "Daxwaza xwe bişînin – em ê bi giranî, buha û dema çêkirinê vegerin ba we.",
+      "showroomTitle": "Tenê li pêşangehê tê siparîşkirin",
+      "showroomText": "Berî ku em vê perçeyê ji atolyeyê bixwazin, em li pêşangeha xwe rû bi rû bi we re li ser diaxivin. Daxwazekê ji me re bişînin, em ê randevûyekê diyar bikin."
     }
   },
   "Contact": {
@@ -398,7 +401,15 @@
       "requiredField": "Ji kerema xwe vê qadê tije bikin.",
       "productDefaultMessage": "Ez bi vê perçeyê re eleqedar im û dixwazim agahiyên zêdetir bistînim.",
       "optional": "ne mecbûrî",
-      "allRequired": "Hemû qad mecbûrî ne."
+      "allRequired": "Hemû qad mecbûrî ne.",
+      "karatLabel": "Qerat",
+      "karatPlaceholder": "Ji kerema xwe hilbijêrin",
+      "karatUnit": "qerat",
+      "karatRequired": "Ji kerema xwe qeratê hilbijêrin.",
+      "detailsLabel": "Hûrgulî û daxwaz",
+      "detailsHint": "Her tiştê ku divê em li ser perçeya we zanibin.",
+      "detailsPlaceholder": "Mînak: navê “Lina” were nivîsandin, bi kevirekî biçûk, dirêjahî nêzî 45 cm",
+      "showroomNotice": "Ev perçe tenê piştî axaftineke rû bi rû li pêşangeha me dikare were siparîşkirin. Em ê ji bo randevûyê bi we re têkilî daynin."
     },
     "location": {
       "eyebrow": "Cih",

@@ -782,6 +782,7 @@ export type Database = {
           id: string;
           is_active: boolean;
           is_featured: boolean;
+          requires_showroom_visit: boolean;
           name_ar: string;
           name_de: string;
           name_en: string | null;
@@ -809,6 +810,7 @@ export type Database = {
           id?: string;
           is_active?: boolean;
           is_featured?: boolean;
+          requires_showroom_visit?: boolean;
           name_ar: string;
           name_de: string;
           name_en?: string | null;
@@ -836,6 +838,7 @@ export type Database = {
           id?: string;
           is_active?: boolean;
           is_featured?: boolean;
+          requires_showroom_visit?: boolean;
           name_ar?: string;
           name_de?: string;
           name_en?: string | null;

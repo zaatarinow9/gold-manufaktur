@@ -327,7 +327,8 @@
     },
     "card": {
       "cta": "Details",
-      "personalization": "Name nach Wunsch möglich"
+      "personalization": "Name nach Wunsch möglich",
+      "showroomOnly": "Nur im Showroom bestellbar"
     },
     "modal": {
       "close": "Schließen",
@@ -340,7 +341,9 @@
       "backCta": "Zurück",
       "callCta": "Anrufen",
       "noteTitle": "So geht es weiter",
-      "note": "Senden Sie Ihre Anfrage – wir melden uns mit Gewicht, Preis und Fertigungszeit."
+      "note": "Senden Sie Ihre Anfrage – wir melden uns mit Gewicht, Preis und Fertigungszeit.",
+      "showroomTitle": "Nur im Showroom bestellbar",
+      "showroomText": "Dieses Stück besprechen wir persönlich mit Ihnen in unserem Showroom, bevor wir es in der Werkstatt in Auftrag geben. Senden Sie uns gern eine Anfrage – wir vereinbaren einen Termin."
     }
   },
   "Contact": {
@@ -398,7 +401,15 @@
       "requiredField": "Bitte füllen Sie dieses Feld aus.",
       "productDefaultMessage": "Ich interessiere mich für dieses Schmuckstück und wünsche weitere Informationen.",
       "optional": "optional",
-      "allRequired": "Alle Felder sind Pflichtfelder."
+      "allRequired": "Alle Felder sind Pflichtfelder.",
+      "karatLabel": "Karat",
+      "karatPlaceholder": "Bitte wählen",
+      "karatUnit": "Karat",
+      "karatRequired": "Bitte wählen Sie das Karat.",
+      "detailsLabel": "Details & Wünsche",
+      "detailsHint": "Alles, was wir für Ihr Stück wissen sollten.",
+      "detailsPlaceholder": "Zum Beispiel: Name „Lina“ eingraviert, mit kleinem Stein, Länge ca. 45 cm",
+      "showroomNotice": "Dieses Stück ist nur nach einem persönlichen Gespräch in unserem Showroom bestellbar. Wir melden uns, um einen Termin zu vereinbaren."
     },
     "location": {
       "eyebrow": "Standort",
@@ -1629,7 +1640,11 @@
       "customerHint": "Fragen, die beim Anfragen dieses Produkts gestellt werden – z. B. Name für die Gravur oder Karat.",
       "noOptionGroupHint": "Der Kunde schickt nur Name, Kontakt und Nachricht.",
       "manageQuestions": "Fragen bearbeiten",
-      "saveAndNext": "Speichern & nächstes"
+      "saveAndNext": "Speichern & nächstes",
+      "orderTitle": "Bestellung",
+      "orderHint": "Bei jeder Anfrage werden das Karat (14, 18, 21 oder 22) und freie Details abgefragt.",
+      "showroomLabel": "Nur im Showroom bestellbar",
+      "showroomHint": "Der Kunde muss für die Bestellung in den Showroom kommen; der Shop weist darauf hin."
     },
     "categoriesPage": {
       "title": "Kategorien",
@@ -1912,8 +1927,8 @@
       "emailUpdatesHint": "Updates werden nur versendet, wenn eine gültige E-Mail-Adresse eingetragen ist.",
       "internalNote": "Interne Notiz",
       "noOptionGroup": "Für dieses Produkt sind keine zusätzlichen Angaben nötig.",
-      "optionDetailsDescription": "Hier erscheinen nur die Fragen, die dem gewählten Produkt zugeordnet sind.",
-      "optionDetailsTitle": "Produktoptionen",
+      "optionDetailsDescription": "Karat und Details gehen mit dem Auftrag an die Werkstatt.",
+      "optionDetailsTitle": "Ausführung",
       "optionRequired": "Bitte füllen Sie dieses Pflichtfeld aus.",
       "previewCategory": "Kategorie",
       "previewGroup": "Produktoptionen",
@@ -1929,7 +1944,14 @@
       "productRequired": "Bitte wählen Sie zuerst ein Produkt aus.",
       "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
       "customerNameRequired": "Bitte geben Sie den Kundennamen ein.",
-      "quantityInvalid": "Bitte geben Sie eine gültige Menge ein."
+      "quantityInvalid": "Bitte geben Sie eine gültige Menge ein.",
+      "karatLabel": "Karat",
+      "karatPlaceholder": "Karat wählen",
+      "karatUnit": "Karat",
+      "detailsLabel": "Details für die Werkstatt",
+      "detailsHint": "Frei formuliert: alles, was die Werkstatt für dieses Stück wissen muss.",
+      "detailsPlaceholder": "Zum Beispiel: Name „Lina“ in arabischer Schrift gravieren, mit Diamant, Länge 45 cm",
+      "showroomOnly": "Dieses Stück wird nur nach einem Gespräch im Showroom bestellt."
     },
     "orderCard": {
       "archiveConfirm": "Möchten Sie diesen Auftrag archivieren?",
