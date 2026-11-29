@@ -939,7 +939,7 @@
     "newOrder": {
       "eyebrow": "New workshop order",
       "title": "Workshop Order",
-      "description": "Choose the category first, then the product, and fill in only the options assigned to that product before sending it to the workshop.",
+      "description": "Choose the category and product, then set the karat and details before the order goes to the workshop.",
       "productSelectionTitle": "Product and references",
       "productSelectionDescription": "The internal gallery provides the product reference, imagery, and base data for the order.",
       "summaryTitle": "Summary",
@@ -1544,7 +1544,11 @@
       "optional": "optional",
       "otherLanguages": "Other languages",
       "otherLanguagesStatus": "{count} of {total} translated – optional",
-      "fallbackHint": "Empty languages automatically show the text you entered above on the website."
+      "fallbackHint": "Empty languages automatically show the text you entered above on the website.",
+      "autoTranslating": "Preparing translations into {languages} …",
+      "autoTranslated": "Translated into {count, plural, one {# language} other {# languages}}. Check them under “Other languages”.",
+      "autoTranslateOff": "Automatic translation is off: add OPENAI_API_KEY in Vercel.",
+      "autoTranslateFailed": "The translation did not work this time. Leave the field again to retry."
     },
     "imageUploader": {
       "addPhotos": "Add photos",
@@ -1934,7 +1938,7 @@
       "previewGroup": "Option group",
       "previewSku": "Article number",
       "previewValues": "Selected values",
-      "productSectionDescription": "Choose a category first, then pick one product from that filtered list.",
+      "productSectionDescription": "Choose the category first, then the product.",
       "summaryActionDescription": "Review the live snapshot, then create the workshop order once everything looks right.",
       "summaryActionTitle": "Create workshop order",
       "summaryDescription": "The preview updates immediately as the product and option values change.",
@@ -2497,6 +2501,50 @@
       "confirmPassword": "Repeat password",
       "passwordSave": "Change password",
       "passwordMismatch": "The two passwords don’t match."
+    },
+    "inquiryReply": {
+      "title": "Reply to the customer",
+      "description": "Your reply goes by e-mail to {name} and is kept with the inquiry.",
+      "to": "To:",
+      "about": "About:",
+      "subject": "Subject",
+      "message": "Message",
+      "original": "Show the customer’s message",
+      "attachments": "Attachments",
+      "dropHint": "Drop files here or click to choose (photos, PDF …)",
+      "removeFile": "Remove {name}",
+      "limits": "Up to {count} files, {size} in total",
+      "cancel": "Cancel",
+      "send": "Send reply",
+      "sending": "Sending …",
+      "sent": "Reply sent to {email}.",
+      "open": "Reply",
+      "you": "Team",
+      "status": {
+        "pending": "Pending",
+        "sent": "Sent",
+        "failed": "Not delivered",
+        "skipped": "Not sent"
+      },
+      "errors": {
+        "MISSING_FIELDS": "Please fill in the subject and the message.",
+        "FILES_TOO_LARGE": "The files are too large together (4 MB at most).",
+        "TOO_MANY_FILES": "At most 5 files per reply.",
+        "FILE_TYPE_NOT_ALLOWED": "This file type can’t be sent.",
+        "NO_CUSTOMER_EMAIL": "This inquiry has no e-mail address.",
+        "INQUIRY_NOT_FOUND": "The inquiry no longer exists.",
+        "UPLOAD_FAILED": "The files could not be uploaded. Please try again.",
+        "smtp_not_configured": "E-mail sending is not set up (SMTP).",
+        "generic": "The reply could not be sent. Please try again."
+      }
+    },
+    "liveNotifications": {
+      "open": "Notifications ({count} unread)",
+      "title": "Notifications",
+      "markAll": "Mark all read",
+      "empty": "No notifications yet.",
+      "view": "Open",
+      "dismiss": "Dismiss"
     }
   },
   "Tracking": {

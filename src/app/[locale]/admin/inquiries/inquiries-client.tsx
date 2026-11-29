@@ -1,10 +1,10 @@
 "use client";
 
 import clsx from "clsx";
-import { Archive, CheckCheck, Mail, MessageSquareReply, Phone, Search, Trash2 } from "lucide-react";
+import { Archive, CheckCheck, Mail, MessageSquareReply, Paperclip, Phone, Reply, Search, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 
 import {
   deleteInquiryAction,
@@ -18,11 +18,16 @@ import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminTabs } from "@/components/admin/AdminTabs";
 import type { AppLocale } from "@/i18n/routing";
 import type { CustomerInquiryRecord, CustomerInquiryStatus } from "@/lib/db/inquiries";
+import type { InquiryReplyRecord } from "@/lib/db/inquiryReplies";
+import { formatKaratOption, isRequestKarat, requestFieldKeys } from "@/lib/orders/requestFields";
 import { localeLabels } from "@/lib/site";
+
+import { ReplyComposer } from "./reply-composer";
 
 type AdminInquiriesClientProps = {
   inquiries: CustomerInquiryRecord[];
   locale: AppLocale;
+  replies: Record<string, InquiryReplyRecord[]>;
 };
 
 const statusOrder: CustomerInquiryStatus[] = ["new", "read", "in_progress", "replied", "archived"];
@@ -39,7 +44,10 @@ function isAppLocale(value: string): value is AppLocale {
   return value in localeLabels;
 }
 
-export function AdminInquiriesClient({ inquiries, locale }: AdminInquiriesClientProps) {
+export function AdminInquiriesClient({ inquiries, locale, replies }: AdminInquiriesClientProps) {
+  const tr = useTranslations("Admin.inquiryReply");
+  const [replyTo, setReplyTo] = useState<CustomerInquiryRecord | null>(null);
+
   const t = useTranslations("Admin.inquiriesPage");
   const tc = useTranslations("Admin");
   const confirm = useAdminConfirm();
@@ -49,6 +57,26 @@ export function AdminInquiriesClient({ inquiries, locale }: AdminInquiriesClient
   const [feedback, setFeedback] = useState<{ message: string; tone: "success" | "error" } | null>(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"open" | "all" | CustomerInquiryStatus>("open");
+
+  // Opened from a notification (#inquiry-<id>): show all, scroll there, highlight it.
+  useEffect(() => {
+    const showTarget = () => {
+      const id = window.location.hash.match(/^#inquiry-([0-9a-f-]{36})$/i)?.[1];
+      if (!id) return;
+      setStatusFilter("all");
+      requestAnimationFrame(() => {
+        const element = document.getElementById(`inquiry-${id}`);
+        if (!element) return;
+        element.scrollIntoView({ behavior: "smooth", block: "center" });
+        element.classList.remove("admin-target-flash");
+        void element.offsetWidth;
+        element.classList.add("admin-target-flash");
+      });
+    };
+    showTarget();
+    window.addEventListener("hashchange", showTarget);
+    return () => window.removeEventListener("hashchange", showTarget);
+  }, []);
 
   const counts = useMemo(() => {
     const result: Record<string, number> = { all: inquiries.length, open: 0 };
@@ -145,7 +173,8 @@ export function AdminInquiriesClient({ inquiries, locale }: AdminInquiriesClient
             return (
               <li
                 key={inquiry.id}
-                className={clsx("admin-panel p-4", isUnread && "border-gold/30")}
+                id={`inquiry-${inquiry.id}`}
+                className={clsx("admin-panel scroll-mt-24 p-4", isUnread && "border-gold/30")}
               >
                 <div className="flex flex-wrap items-start gap-3">
                   <div className="min-w-0 flex-1">
@@ -232,20 +261,83 @@ export function AdminInquiriesClient({ inquiries, locale }: AdminInquiriesClient
                   </p>
                 ) : null}
 
-                {inquiry.optionValues.length > 0 ? (
+                {inquiry.optionValues.some((option) => option.key === requestFieldKeys.showroomVisit && option.value === true) ? (
+                  <p className="mt-3">
+                    <AdminBadge variant="warning">{tc("productEditor.showroomLabel")}</AdminBadge>
+                  </p>
+                ) : null}
+
+                {inquiry.optionValues.some((option) => option.key !== requestFieldKeys.showroomVisit) ? (
                   <dl className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
-                    {inquiry.optionValues.map((option) => (
-                      <div key={`${inquiry.id}-${option.key}`} className="flex gap-2">
-                        <dt className="text-muted">{option.label}:</dt>
-                        <dd className="text-foreground">
-                          {Array.isArray(option.value) ? option.value.join(", ") : String(option.value ?? "")}
-                        </dd>
-                      </div>
-                    ))}
+                    {inquiry.optionValues
+                      .filter((option) => option.key !== requestFieldKeys.showroomVisit)
+                      .map((option) => (
+                        <div key={`${inquiry.id}-${option.key}`} className="flex gap-2">
+                          <dt className="text-muted">
+                            {option.key === requestFieldKeys.karat ? tc("newOrderPage.karatLabel") : option.label}:
+                          </dt>
+                          <dd className="text-foreground">
+                            {option.key === requestFieldKeys.karat && isRequestKarat(option.value)
+                              ? formatKaratOption(option.value, tc("newOrderPage.karatUnit"))
+                              : typeof option.value === "boolean"
+                                ? tc(option.value ? "newOrderPage.yes" : "newOrderPage.no")
+                                : Array.isArray(option.value)
+                                  ? option.value.join(", ")
+                                  : String(option.value ?? "")}
+                          </dd>
+                        </div>
+                      ))}
                   </dl>
                 ) : null}
 
+                {(replies[inquiry.id] ?? []).length > 0 ? (
+                  <ol className="mt-4 space-y-2 border-s-2 border-gold/30 ps-4">
+                    {(replies[inquiry.id] ?? []).map((reply) => (
+                      <li key={reply.id} className="rounded-[0.625rem] bg-gold/[0.05] px-3.5 py-3 text-sm">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+                          <Reply className="h-3.5 w-3.5 text-gold-soft" />
+                          <span className="font-medium text-foreground">{reply.sentByName || tr("you")}</span>
+                          <span>·</span>
+                          <span>{format.dateTime(new Date(reply.createdAt), { dateStyle: "medium", timeStyle: "short" })}</span>
+                          <AdminBadge variant={reply.deliveryStatus === "sent" ? "success" : reply.deliveryStatus === "failed" ? "warning" : "neutral"}>
+                            {tr(`status.${reply.deliveryStatus}`)}
+                          </AdminBadge>
+                        </div>
+                        <p className="mt-1.5 font-medium text-foreground">{reply.subject}</p>
+                        <p className="mt-1 whitespace-pre-line leading-6 text-foreground/90 [overflow-wrap:anywhere]">{reply.body}</p>
+                        {reply.attachments.length > 0 ? (
+                          <ul className="mt-2 flex flex-wrap gap-2">
+                            {reply.attachments.map((file) => (
+                              <li key={file.path}>
+                                <a
+                                  href={file.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-xs text-foreground transition hover:border-gold/50"
+                                >
+                                  <Paperclip className="h-3 w-3 text-gold-soft" />
+                                  {file.name}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+
                 <div className="mt-3 flex flex-wrap gap-2">
+                  {inquiry.customerEmail ? (
+                    <button
+                      type="button"
+                      onClick={() => setReplyTo(inquiry)}
+                      className="admin-button admin-button-primary admin-button-sm"
+                    >
+                      <Reply />
+                      {tr("open")}
+                    </button>
+                  ) : null}
                   {inquiry.customerEmail ? (
                     <a href={`mailto:${inquiry.customerEmail}`} className="admin-button admin-button-secondary admin-button-sm">
                       <Mail />
@@ -275,6 +367,16 @@ export function AdminInquiriesClient({ inquiries, locale }: AdminInquiriesClient
           })}
         </ul>
       )}
+
+      <ReplyComposer
+        inquiry={replyTo}
+        onClose={() => setReplyTo(null)}
+        onSent={(message, ok) => {
+          setReplyTo(null);
+          setFeedback({ message, tone: ok ? "success" : "error" });
+          router.refresh();
+        }}
+      />
     </div>
   );
 }

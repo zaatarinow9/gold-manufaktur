@@ -1,9 +1,11 @@
 "use client";
 
 import clsx from "clsx";
-import { ChevronDown, Languages } from "lucide-react";
+import { Check, ChevronDown, Languages, LoaderCircle, Sparkles } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+
+import { translateTextsAction } from "@/app/[locale]/admin/translate-actions";
 
 import { routing, type AppLocale } from "@/i18n/routing";
 import { localeLabels } from "@/lib/site";
@@ -21,6 +23,8 @@ export type TranslationField = {
 };
 
 type AdminTranslationFieldsProps = {
+  /** Fill empty languages with OpenAI translations when a field is left (default on). */
+  autoTranslate?: boolean;
   errors?: Record<string, string | undefined>;
   fields: TranslationField[];
   onChange: (fieldKey: string, locale: AppLocale, value: string) => void;
@@ -31,6 +35,7 @@ function TextControl({
   id,
   locale,
   multiline,
+  onBlur,
   onChange,
   placeholder,
   value,
@@ -39,6 +44,7 @@ function TextControl({
   id: string;
   locale: AppLocale;
   multiline?: boolean;
+  onBlur?: () => void;
   onChange: (value: string) => void;
   placeholder?: string;
   value: string;
@@ -52,6 +58,7 @@ function TextControl({
     placeholder,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": error ? `${id}-error` : undefined,
+    onBlur,
   } as const;
 
   return multiline ? (
@@ -66,10 +73,58 @@ function TextControl({
  * other four languages are optional and folded away. The website shows the
  * best available language when a translation is missing.
  */
-export function AdminTranslationFields({ errors = {}, fields, onChange }: AdminTranslationFieldsProps) {
+export function AdminTranslationFields({ autoTranslate = true, errors = {}, fields, onChange }: AdminTranslationFieldsProps) {
   const t = useTranslations("Admin.translations");
   const primary = useLocale() as AppLocale;
   const others = routing.locales.filter((locale) => locale !== primary);
+  const [translating, startTranslating] = useTransition();
+  const [translateStatus, setTranslateStatus] = useState<
+    { kind: "working"; locales: AppLocale[] } | { kind: "done"; count: number } | { kind: "error"; key: string } | null
+  >(null);
+  const latestFields = useRef(fields);
+  const lastSource = useRef("");
+  useEffect(() => {
+    latestFields.current = fields;
+  }, [fields]);
+
+  // When a language is left, fill every language that is still empty from it.
+  const translateFrom = (sourceLocale: AppLocale) => {
+    if (!autoTranslate) return;
+    const current = latestFields.current;
+    const texts = Object.fromEntries(
+      current
+        .map((field) => [field.key, field.value[sourceLocale]?.trim() ?? ""] as const)
+        .filter(([, value]) => value.length > 0)
+    );
+    const targets = routing.locales.filter(
+      (locale) => locale !== sourceLocale && Object.keys(texts).some((key) => !current.find((field) => field.key === key)?.value[locale]?.trim())
+    );
+    const signature = `${sourceLocale}:${JSON.stringify(texts)}:${targets.join(",")}`;
+    if (Object.keys(texts).length === 0 || targets.length === 0 || signature === lastSource.current) return;
+    lastSource.current = signature;
+    setTranslateStatus({ kind: "working", locales: targets });
+
+    startTranslating(async () => {
+      const result = await translateTextsAction(primary, { sourceLocale, targets, texts });
+      if (!result.ok) {
+        setTranslateStatus({ kind: "error", key: result.error });
+        if (result.error !== "NOT_CONFIGURED") lastSource.current = "";
+        return;
+      }
+      let filled = 0;
+      for (const [locale, values] of Object.entries(result.translations) as Array<[AppLocale, Record<string, string>]>) {
+        for (const [key, value] of Object.entries(values)) {
+          const field = latestFields.current.find((entry) => entry.key === key);
+          // Never overwrite something typed in the meantime.
+          if (field && !field.value[locale]?.trim() && value) {
+            onChange(key, locale, value);
+            filled += 1;
+          }
+        }
+      }
+      setTranslateStatus(filled > 0 ? { kind: "done", count: Object.keys(result.translations).length } : null);
+    });
+  };
 
   const fieldError = (key: string) =>
     errors[`${key}.${primary}`] ?? routing.locales.map((locale) => errors[`${key}.${locale}`]).find(Boolean);
@@ -108,6 +163,7 @@ export function AdminTranslationFields({ errors = {}, fields, onChange }: AdminT
               placeholder={fallbackFor(field)}
               value={field.value[primary] ?? ""}
               error={error}
+              onBlur={() => translateFrom(primary)}
               onChange={(value) => onChange(field.key, primary, value)}
             />
             {error ? (
@@ -118,6 +174,31 @@ export function AdminTranslationFields({ errors = {}, fields, onChange }: AdminT
           </div>
         );
       })}
+
+      {translateStatus ? (
+        <p
+          role="status"
+          className={clsx(
+            "flex items-start gap-2 rounded-[0.75rem] border px-3.5 py-2.5 text-xs leading-5",
+            translateStatus.kind === "error" ? "border-rose-400/25 bg-rose-400/[0.07] text-rose-200" : "border-gold/25 bg-gold/[0.07] text-foreground"
+          )}
+        >
+          {translateStatus.kind === "working" || translating ? (
+            <LoaderCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 animate-spin text-gold-soft" />
+          ) : translateStatus.kind === "done" ? (
+            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-soft" />
+          ) : (
+            <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          )}
+          <span>
+            {translateStatus.kind === "working"
+              ? t("autoTranslating", { languages: translateStatus.locales.map((locale) => localeLabels[locale]).join(", ") })
+              : translateStatus.kind === "done"
+                ? t("autoTranslated", { count: translateStatus.count })
+                : t(translateStatus.key === "NOT_CONFIGURED" ? "autoTranslateOff" : "autoTranslateFailed")}
+          </span>
+        </p>
+      ) : null}
 
       <div className="admin-panel-raised">
         <button
@@ -157,6 +238,7 @@ export function AdminTranslationFields({ errors = {}, fields, onChange }: AdminT
                         placeholder={field.value[primary] || field.placeholder}
                         value={field.value[locale] ?? ""}
                         error={error}
+                        onBlur={() => translateFrom(locale)}
                         onChange={(value) => onChange(field.key, locale, value)}
                       />
                       {error ? (

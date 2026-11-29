@@ -292,7 +292,7 @@ export async function createCustomerInquiry(input: CustomerInquiryInput) {
   await createAdminNotification({
     entityId: data.id,
     entityType: "customer_inquiry",
-    linkPath: "/admin/inquiries",
+    linkPath: `/admin/inquiries#inquiry-${data.id}`,
     message:
       parsed.source === "contact"
         ? `${parsed.customerName} sent a general inquiry.`

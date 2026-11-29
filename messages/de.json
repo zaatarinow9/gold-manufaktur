@@ -939,7 +939,7 @@
     "newOrder": {
       "eyebrow": "Neuer Werkstattauftrag",
       "title": "Auftrag erstellen",
-      "description": "Produkt wählen, passende Optionen aktivieren und den Werkstattauftrag sauber vorbereiten.",
+      "description": "Wählen Sie Kategorie und Produkt und geben Sie Karat und Details an, bevor der Auftrag an die Werkstatt geht.",
       "productSelectionTitle": "Produkt und Referenzen",
       "productSelectionDescription": "Die interne Galerie liefert Produktbezug, Bilder und Grunddaten für den Auftrag.",
       "summaryTitle": "Kurzübersicht",
@@ -1544,7 +1544,11 @@
       "optional": "optional",
       "otherLanguages": "Weitere Sprachen",
       "otherLanguagesStatus": "{count} von {total} übersetzt – optional",
-      "fallbackHint": "Leere Sprachen zeigen auf der Website automatisch den Text, den Sie oben eingegeben haben."
+      "fallbackHint": "Leere Sprachen zeigen auf der Website automatisch den Text, den Sie oben eingegeben haben.",
+      "autoTranslating": "Übersetzung wird vorbereitet: {languages} …",
+      "autoTranslated": "In {count, plural, one {# Sprache} other {# Sprachen}} übersetzt. Unter „Weitere Sprachen“ prüfen.",
+      "autoTranslateOff": "Automatische Übersetzung ist aus: OPENAI_API_KEY in Vercel hinterlegen.",
+      "autoTranslateFailed": "Die Übersetzung hat diesmal nicht geklappt. Feld erneut verlassen, um es zu wiederholen."
     },
     "imageUploader": {
       "addPhotos": "Fotos hinzufügen",
@@ -1934,7 +1938,7 @@
       "previewGroup": "Produktoptionen",
       "previewSku": "Artikelnummer",
       "previewValues": "Ausgewählte Angaben",
-      "productSectionDescription": "Wählen Sie zuerst eine Kategorie und danach das passende Produkt.",
+      "productSectionDescription": "Wählen Sie zuerst die Kategorie, dann das Produkt.",
       "summaryActionDescription": "Prüfen Sie die Vorschau und legen Sie den Werkstattauftrag an, wenn alles stimmt.",
       "summaryActionTitle": "Auftrag anlegen",
       "summaryDescription": "Die Vorschau aktualisiert sich sofort, wenn Sie Produkt oder Angaben ändern.",
@@ -2497,6 +2501,50 @@
       "confirmPassword": "Passwort wiederholen",
       "passwordSave": "Passwort ändern",
       "passwordMismatch": "Die beiden Passwörter stimmen nicht überein."
+    },
+    "inquiryReply": {
+      "title": "Dem Kunden antworten",
+      "description": "Ihre Antwort geht per E-Mail an {name} und wird bei der Anfrage gespeichert.",
+      "to": "An:",
+      "about": "Zu:",
+      "subject": "Betreff",
+      "message": "Nachricht",
+      "original": "Nachricht des Kunden anzeigen",
+      "attachments": "Anhänge",
+      "dropHint": "Dateien hierher ziehen oder klicken (Fotos, PDF …)",
+      "removeFile": "{name} entfernen",
+      "limits": "Bis zu {count} Dateien, zusammen {size}",
+      "cancel": "Abbrechen",
+      "send": "Antwort senden",
+      "sending": "Wird gesendet …",
+      "sent": "Antwort an {email} gesendet.",
+      "open": "Antworten",
+      "you": "Team",
+      "status": {
+        "pending": "Ausstehend",
+        "sent": "Gesendet",
+        "failed": "Nicht zugestellt",
+        "skipped": "Nicht gesendet"
+      },
+      "errors": {
+        "MISSING_FIELDS": "Bitte Betreff und Nachricht ausfüllen.",
+        "FILES_TOO_LARGE": "Die Dateien sind zusammen zu groß (höchstens 4 MB).",
+        "TOO_MANY_FILES": "Höchstens 5 Dateien pro Antwort.",
+        "FILE_TYPE_NOT_ALLOWED": "Dieser Dateityp kann nicht gesendet werden.",
+        "NO_CUSTOMER_EMAIL": "Diese Anfrage hat keine E-Mail-Adresse.",
+        "INQUIRY_NOT_FOUND": "Die Anfrage gibt es nicht mehr.",
+        "UPLOAD_FAILED": "Die Dateien konnten nicht hochgeladen werden. Bitte erneut versuchen.",
+        "smtp_not_configured": "Der E-Mail-Versand ist nicht eingerichtet (SMTP).",
+        "generic": "Die Antwort konnte nicht gesendet werden. Bitte erneut versuchen."
+      }
+    },
+    "liveNotifications": {
+      "open": "Benachrichtigungen ({count} ungelesen)",
+      "title": "Benachrichtigungen",
+      "markAll": "Alle gelesen",
+      "empty": "Noch keine Benachrichtigungen.",
+      "view": "Öffnen",
+      "dismiss": "Schließen"
     }
   },
   "Tracking": {

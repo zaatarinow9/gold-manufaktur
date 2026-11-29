@@ -861,3 +861,45 @@ html[dir="rtl"] .admin-shell .rtl-inline-row {
   .admin-drawer { animation: none; }
   .admin-switch, .admin-switch::after { transition: none; }
 }
+
+/* Live notifications: the bell rings once and the card slides in. */
+@keyframes admin-bell-ring {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-12deg); }
+  45% { transform: rotate(9deg); }
+  60% { transform: rotate(-6deg); }
+  75% { transform: rotate(3deg); }
+}
+
+.admin-bell-ring svg {
+  transform-origin: 50% 10%;
+  animation: admin-bell-ring 0.9s ease-in-out 2;
+}
+
+@keyframes admin-toast-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.admin-toast-in {
+  animation: admin-toast-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* An inquiry opened from a notification is briefly highlighted. */
+@keyframes admin-target-flash {
+  0%, 60% { box-shadow: 0 0 0 2px rgba(232, 205, 143, 0.75); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 205, 143, 0); }
+}
+
+.admin-target-flash {
+  animation: admin-target-flash 2.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-bell-ring svg,
+  .admin-toast-in,
+  .admin-target-flash {
+    animation: none;
+  }
+}

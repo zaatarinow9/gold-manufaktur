@@ -7,6 +7,8 @@ import type { AdminUser } from "@/types/admin";
 
 import { AdminConfirmProvider } from "./AdminConfirm";
 import { AdminHeader } from "./AdminHeader";
+import { AdminLiveUpdates } from "./AdminLiveUpdates";
+import type { AdminNotificationItem } from "./AdminNotificationsPanel";
 import { AdminMobileNav } from "./AdminMobileNav";
 import { AdminPrivacyProvider } from "./AdminPrivacyMode";
 import { AdminSidebar, type AdminNavCounts } from "./AdminSidebar";
@@ -15,12 +17,14 @@ type AdminShellProps = {
   children: React.ReactNode;
   currentUser: AdminUser;
   navCounts?: AdminNavCounts;
+  notifications?: AdminNotificationItem[];
 };
 
 export function AdminShell({
   children,
   currentUser,
   navCounts,
+  notifications = [],
 }: AdminShellProps) {
   const pathname = usePathname() ?? "/admin";
   const isStandaloneRoute =
@@ -42,6 +46,7 @@ export function AdminShell({
     <AdminPrivacyProvider>
       <div className="admin-shell">
         <AdminConfirmProvider>
+          <AdminLiveUpdates />
           <AdminMobileNav
             currentUser={currentUser}
             isOpen={isMobileNavOpen}
@@ -53,6 +58,7 @@ export function AdminShell({
             <AdminHeader
               currentUser={currentUser}
               navCounts={navCounts}
+              notifications={notifications}
               onOpenNav={() => setIsMobileNavOpen(true)}
             />
             <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">

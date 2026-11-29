@@ -917,7 +917,7 @@
     "newOrder": {
       "eyebrow": "Yeni atölye siparişi",
       "title": "Atölye Siparişi",
-      "description": "Önce kategoriyi, sonra ürünü seçin ve atölyeye göndermeden önce yalnızca bu ürüne atanmış seçenekleri doldurun.",
+      "description": "Kategori ve ürünü seçin, siparişi atölyeye göndermeden önce ayar ve detayları girin.",
       "productSelectionTitle": "Ürün ve referanslar",
       "productSelectionDescription": "Dahili galeri, ürün referansı, görseller ve temel verileri sağlar.",
       "summaryTitle": "Özet",
@@ -1544,7 +1544,11 @@
       "optional": "isteğe bağlı",
       "otherLanguages": "Diğer diller",
       "otherLanguagesStatus": "{total} dilden {count} tanesi çevrildi – isteğe bağlı",
-      "fallbackHint": "Boş diller, sitede otomatik olarak yukarıda yazdığınız metni gösterir."
+      "fallbackHint": "Boş diller, sitede otomatik olarak yukarıda yazdığınız metni gösterir.",
+      "autoTranslating": "Preparing translations into {languages} …",
+      "autoTranslated": "Translated into {count, plural, one {# language} other {# languages}}. Check them under “Other languages”.",
+      "autoTranslateOff": "Automatic translation is off: add OPENAI_API_KEY in Vercel.",
+      "autoTranslateFailed": "The translation did not work this time. Leave the field again to retry."
     },
     "imageUploader": {
       "addPhotos": "Fotoğraf ekle",
@@ -1934,7 +1938,7 @@
       "previewGroup": "Ürün seçenekleri",
       "previewSku": "Ürün kodu",
       "previewValues": "Seçilen değerler",
-      "productSectionDescription": "Önce bir kategori, sonra ürün seçin.",
+      "productSectionDescription": "Önce kategoriyi, sonra ürünü seçin.",
       "summaryActionDescription": "Önizlemeyi kontrol edin ve her şey doğruysa atölye siparişini oluşturun.",
       "summaryActionTitle": "Atölye siparişi oluştur",
       "summaryDescription": "Ürün veya değerler değiştikçe önizleme anında güncellenir.",
@@ -2497,6 +2501,50 @@
       "confirmPassword": "Şifreyi tekrarlayın",
       "passwordSave": "Şifreyi değiştir",
       "passwordMismatch": "İki şifre eşleşmiyor."
+    },
+    "inquiryReply": {
+      "title": "Reply to the customer",
+      "description": "Your reply goes by e-mail to {name} and is kept with the inquiry.",
+      "to": "To:",
+      "about": "About:",
+      "subject": "Subject",
+      "message": "Message",
+      "original": "Show the customer’s message",
+      "attachments": "Attachments",
+      "dropHint": "Drop files here or click to choose (photos, PDF …)",
+      "removeFile": "Remove {name}",
+      "limits": "Up to {count} files, {size} in total",
+      "cancel": "Cancel",
+      "send": "Send reply",
+      "sending": "Sending …",
+      "sent": "Reply sent to {email}.",
+      "open": "Reply",
+      "you": "Team",
+      "status": {
+        "pending": "Pending",
+        "sent": "Sent",
+        "failed": "Not delivered",
+        "skipped": "Not sent"
+      },
+      "errors": {
+        "MISSING_FIELDS": "Please fill in the subject and the message.",
+        "FILES_TOO_LARGE": "The files are too large together (4 MB at most).",
+        "TOO_MANY_FILES": "At most 5 files per reply.",
+        "FILE_TYPE_NOT_ALLOWED": "This file type can’t be sent.",
+        "NO_CUSTOMER_EMAIL": "This inquiry has no e-mail address.",
+        "INQUIRY_NOT_FOUND": "The inquiry no longer exists.",
+        "UPLOAD_FAILED": "The files could not be uploaded. Please try again.",
+        "smtp_not_configured": "E-mail sending is not set up (SMTP).",
+        "generic": "The reply could not be sent. Please try again."
+      }
+    },
+    "liveNotifications": {
+      "open": "Notifications ({count} unread)",
+      "title": "Notifications",
+      "markAll": "Mark all read",
+      "empty": "No notifications yet.",
+      "view": "Open",
+      "dismiss": "Dismiss"
     }
   },
   "Tracking": {

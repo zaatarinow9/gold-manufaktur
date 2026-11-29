@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { AdminAccessDenied } from "@/components/admin/AdminAccessDenied";
 import { requireAdminAccess } from "@/lib/admin/auth";
 import { listCustomerInquiries } from "@/lib/db/inquiries";
+import { listInquiryReplies } from "@/lib/db/inquiryReplies";
 import { resolveLocale } from "@/lib/site";
 
 import { AdminInquiriesClient } from "./inquiries-client";
@@ -28,6 +29,9 @@ export default async function AdminInquiriesPage({
   }
 
   const inquiries = await listCustomerInquiries().catch(() => []);
+  const replies = await listInquiryReplies(inquiries.map((inquiry) => inquiry.id)).catch(() => new Map());
 
-  return <AdminInquiriesClient inquiries={inquiries} locale={locale} />;
+  return (
+    <AdminInquiriesClient inquiries={inquiries} locale={locale} replies={Object.fromEntries(replies)} />
+  );
 }

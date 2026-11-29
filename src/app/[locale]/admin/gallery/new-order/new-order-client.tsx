@@ -88,9 +88,7 @@ function useNewOrderUiCopy() {
     categoryEmpty: t("categoryEmpty"),
     customerSectionDescription: t("customerSectionDescription"),
     customerSectionTitle: t("customerSectionTitle"),
-    customerNote: t("customerNote"),
     emailUpdatesHint: t("emailUpdatesHint"),
-    internalNote: t("internalNote"),
     noOptionGroup: t("noOptionGroup"),
     optionDetailsDescription: t("optionDetailsDescription"),
     optionDetailsTitle: t("optionDetailsTitle"),
@@ -213,9 +211,6 @@ export function NewOrderClient({
   const [customerName, setCustomerName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
-  const [customerReference, setCustomerReference] = useState("");
-  const [customerNotes, setCustomerNotes] = useState("");
-  const [adminNotes, setAdminNotes] = useState("");
   const [dueDate, setDueDate] = useState("");
   const [priority, setPriority] = useState<"normal" | "urgent" | "express">("normal");
   const [workshopId, setWorkshopId] = useState(workshops.length === 1 ? workshops[0].id : "");
@@ -376,14 +371,14 @@ export function NewOrderClient({
         customerLanguage: locale,
         customerName,
         customerPhone,
-        customerReference,
+        customerReference: "",
         dueDate,
         emailUpdatesEnabled: emailUpdatesChecked,
         goldDetails: {},
         measurements: {},
         notes: {
-          adminNotes,
-          customerNotes,
+          adminNotes: "",
+          customerNotes: "",
           deliveryNotes: "",
           packagingNotes: "",
           qualityRequirements: "",
@@ -595,16 +590,6 @@ export function NewOrderClient({
                 }}
               />
 
-              <AdminInput
-                id="customerReference"
-                name="customerReference"
-                label={t("newOrder.fields.customerReference")}
-                value={customerReference}
-                onChange={(event) => {
-                  clearFieldError("customerReference");
-                  setCustomerReference(event.target.value);
-                }}
-              />
             </div>
           </AdminCard>
 
@@ -808,35 +793,6 @@ export function NewOrderClient({
             )}
           </AdminCard>
 
-          <AdminCard
-            title={t("newOrder.sections.notes")}
-            description={t("newOrder.reviewDescription")}
-          >
-            <div className="grid gap-4 xl:grid-cols-2">
-              <AdminTextarea
-                id="notes.customerNotes"
-                name="notes.customerNotes"
-                label={uiCopy.customerNote}
-                value={customerNotes}
-                errorText={fieldErrors["notes.customerNotes"]}
-                onChange={(event) => {
-                  clearFieldError("notes.customerNotes");
-                  setCustomerNotes(event.target.value);
-                }}
-              />
-              <AdminTextarea
-                id="notes.adminNotes"
-                name="notes.adminNotes"
-                label={uiCopy.internalNote}
-                value={adminNotes}
-                errorText={fieldErrors["notes.adminNotes"]}
-                onChange={(event) => {
-                  clearFieldError("notes.adminNotes");
-                  setAdminNotes(event.target.value);
-                }}
-              />
-            </div>
-          </AdminCard>
         </div>
 
         <div className="space-y-6">

@@ -16,7 +16,14 @@ export type SmtpTransportConfig = {
   user: string;
 };
 
+export type SmtpAttachment = {
+  content: Buffer;
+  contentType: string;
+  filename: string;
+};
+
 export type SmtpSendOptions = {
+  attachments?: SmtpAttachment[];
   html?: string;
   replyTo?: string;
   subject: string;
@@ -217,6 +224,40 @@ async function authenticate(
   );
 }
 
+function wrapBase64(value: Buffer) {
+  return (value.toString("base64").match(/.{1,76}/g) ?? []).join("\r\n");
+}
+
+/** The readable part of the message: plain text, or plain text plus HTML. */
+function buildBodyPart(input: SmtpSendOptions) {
+  if (!input.html) {
+    return {
+      body: dotStuff(input.text),
+      headers: ['Content-Type: text/plain; charset="utf-8"', "Content-Transfer-Encoding: 8bit"],
+    };
+  }
+
+  const boundary = `goldhelwah-${crypto.randomUUID()}`;
+
+  return {
+    body: [
+      `--${boundary}`,
+      'Content-Type: text/plain; charset="utf-8"',
+      "Content-Transfer-Encoding: 8bit",
+      "",
+      dotStuff(input.text),
+      `--${boundary}`,
+      'Content-Type: text/html; charset="utf-8"',
+      "Content-Transfer-Encoding: 8bit",
+      "",
+      dotStuff(input.html),
+      `--${boundary}--`,
+      "",
+    ].join("\r\n"),
+    headers: [`Content-Type: multipart/alternative; boundary="${boundary}"`],
+  };
+}
+
 function buildMimeMessage(config: SmtpTransportConfig, input: SmtpSendOptions) {
   const toHeader = input.to.join(", ");
   const headers = [
@@ -231,33 +272,39 @@ function buildMimeMessage(config: SmtpTransportConfig, input: SmtpSendOptions) {
     headers.push(`Reply-To: ${input.replyTo}`);
   }
 
-  if (!input.html) {
-    headers.push('Content-Type: text/plain; charset="utf-8"');
-    headers.push("Content-Transfer-Encoding: 8bit");
+  const bodyPart = buildBodyPart(input);
+  const attachments = input.attachments ?? [];
 
-    return `${headers.join("\r\n")}\r\n\r\n${dotStuff(input.text)}\r\n`;
+  if (attachments.length === 0) {
+    return `${[...headers, ...bodyPart.headers].join("\r\n")}\r\n\r\n${bodyPart.body}\r\n`;
   }
 
-  const boundary = `goldhelwah-${crypto.randomUUID()}`;
+  // With attachments the readable part becomes the first part of a
+  // multipart/mixed message and each file follows as a base64 part.
+  const boundary = `goldhelwah-mixed-${crypto.randomUUID()}`;
+  headers.push(`Content-Type: multipart/mixed; boundary="${boundary}"`);
 
-  headers.push(`Content-Type: multipart/alternative; boundary="${boundary}"`);
-
-  const body = [
+  const parts = [
     `--${boundary}`,
-    'Content-Type: text/plain; charset="utf-8"',
-    "Content-Transfer-Encoding: 8bit",
+    ...bodyPart.headers,
     "",
-    dotStuff(input.text),
-    `--${boundary}`,
-    'Content-Type: text/html; charset="utf-8"',
-    "Content-Transfer-Encoding: 8bit",
-    "",
-    dotStuff(input.html),
+    bodyPart.body,
+    ...attachments.flatMap((attachment) => {
+      const filename = encodeHeaderValue(attachment.filename);
+      return [
+        `--${boundary}`,
+        `Content-Type: ${attachment.contentType || "application/octet-stream"}; name="${filename}"`,
+        "Content-Transfer-Encoding: base64",
+        `Content-Disposition: attachment; filename="${filename}"`,
+        "",
+        wrapBase64(attachment.content),
+      ];
+    }),
     `--${boundary}--`,
     "",
-  ].join("\r\n");
+  ];
 
-  return `${headers.join("\r\n")}\r\n\r\n${body}`;
+  return `${headers.join("\r\n")}\r\n\r\n${parts.join("\r\n")}`;
 }
 
 export async function sendViaSmtp(

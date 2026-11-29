@@ -2,9 +2,10 @@ import "server-only";
 
 import type { Json } from "@/lib/supabase/types";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { sendViaSmtp, type SmtpTransportConfig } from "./smtp";
+import { sendViaSmtp, type SmtpAttachment, type SmtpTransportConfig } from "./smtp";
 
 export type TransactionalEmailInput = {
+  attachments?: SmtpAttachment[];
   html?: string;
   logHtml?: string | null;
   logMetadata?: Json;
@@ -256,6 +257,7 @@ export async function sendTransactionalEmail(
 
   try {
     await sendViaSmtp(smtpState.config, {
+      attachments: input.attachments,
       html: input.html,
       replyTo: input.replyTo,
       subject: input.subject,

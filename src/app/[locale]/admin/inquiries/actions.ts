@@ -5,7 +5,7 @@ import { revalidateDashboard } from "@/lib/admin/revalidate";
 import { getTranslations } from "next-intl/server";
 import { revalidatePath } from "next/cache";
 
-import type { AppLocale } from "@/i18n/routing";
+import { routing, type AppLocale } from "@/i18n/routing";
 import type { AdminActionResult } from "@/lib/admin/actionResult";
 import { requireAdminAccess } from "@/lib/admin/auth";
 import {
@@ -20,7 +20,7 @@ import {
 
 function revalidateInquiryViews() {
   revalidateDashboard();
-  ["ar", "de", "en", "fr", "tr"].forEach((locale) => {
+  routing.locales.forEach((locale) => {
     revalidatePath(`/${locale}/admin`);
     revalidatePath(`/${locale}/admin/inquiries`);
   });

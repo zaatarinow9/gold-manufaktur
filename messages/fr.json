@@ -917,7 +917,7 @@
     "newOrder": {
       "eyebrow": "Nouvelle commande atelier",
       "title": "Commande atelier",
-      "description": "Choisissez d’abord la catégorie puis le produit, et renseignez uniquement les options attribuées à ce produit avant l’envoi à l’atelier.",
+      "description": "Choisissez la catégorie et le produit, puis indiquez le carat et les détails avant l’envoi à l’atelier.",
       "productSelectionTitle": "Produit et références",
       "productSelectionDescription": "La galerie interne fournit le produit, les images et les données de base.",
       "summaryTitle": "Résumé",
@@ -1544,7 +1544,11 @@
       "optional": "facultatif",
       "otherLanguages": "Autres langues",
       "otherLanguagesStatus": "{count} sur {total} traduites – facultatif",
-      "fallbackHint": "Les langues vides affichent automatiquement sur le site le texte saisi ci-dessus."
+      "fallbackHint": "Les langues vides affichent automatiquement sur le site le texte saisi ci-dessus.",
+      "autoTranslating": "Preparing translations into {languages} …",
+      "autoTranslated": "Translated into {count, plural, one {# language} other {# languages}}. Check them under “Other languages”.",
+      "autoTranslateOff": "Automatic translation is off: add OPENAI_API_KEY in Vercel.",
+      "autoTranslateFailed": "The translation did not work this time. Leave the field again to retry."
     },
     "imageUploader": {
       "addPhotos": "Ajouter des photos",
@@ -1934,7 +1938,7 @@
       "previewGroup": "Options produit",
       "previewSku": "Référence",
       "previewValues": "Valeurs choisies",
-      "productSectionDescription": "Choisissez d’abord une catégorie, puis le produit.",
+      "productSectionDescription": "Choisissez d’abord la catégorie, puis le produit.",
       "summaryActionDescription": "Vérifiez l’aperçu, puis créez la commande atelier quand tout est correct.",
       "summaryActionTitle": "Créer la commande atelier",
       "summaryDescription": "L’aperçu se met à jour dès que le produit ou les valeurs changent.",
@@ -2497,6 +2501,50 @@
       "confirmPassword": "Répéter le mot de passe",
       "passwordSave": "Changer le mot de passe",
       "passwordMismatch": "Les deux mots de passe ne correspondent pas."
+    },
+    "inquiryReply": {
+      "title": "Reply to the customer",
+      "description": "Your reply goes by e-mail to {name} and is kept with the inquiry.",
+      "to": "To:",
+      "about": "About:",
+      "subject": "Subject",
+      "message": "Message",
+      "original": "Show the customer’s message",
+      "attachments": "Attachments",
+      "dropHint": "Drop files here or click to choose (photos, PDF …)",
+      "removeFile": "Remove {name}",
+      "limits": "Up to {count} files, {size} in total",
+      "cancel": "Cancel",
+      "send": "Send reply",
+      "sending": "Sending …",
+      "sent": "Reply sent to {email}.",
+      "open": "Reply",
+      "you": "Team",
+      "status": {
+        "pending": "Pending",
+        "sent": "Sent",
+        "failed": "Not delivered",
+        "skipped": "Not sent"
+      },
+      "errors": {
+        "MISSING_FIELDS": "Please fill in the subject and the message.",
+        "FILES_TOO_LARGE": "The files are too large together (4 MB at most).",
+        "TOO_MANY_FILES": "At most 5 files per reply.",
+        "FILE_TYPE_NOT_ALLOWED": "This file type can’t be sent.",
+        "NO_CUSTOMER_EMAIL": "This inquiry has no e-mail address.",
+        "INQUIRY_NOT_FOUND": "The inquiry no longer exists.",
+        "UPLOAD_FAILED": "The files could not be uploaded. Please try again.",
+        "smtp_not_configured": "E-mail sending is not set up (SMTP).",
+        "generic": "The reply could not be sent. Please try again."
+      }
+    },
+    "liveNotifications": {
+      "open": "Notifications ({count} unread)",
+      "title": "Notifications",
+      "markAll": "Mark all read",
+      "empty": "No notifications yet.",
+      "view": "Open",
+      "dismiss": "Dismiss"
     }
   },
   "Tracking": {

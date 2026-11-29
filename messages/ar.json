@@ -918,7 +918,7 @@
     "newOrder": {
       "eyebrow": "طلب جديد من الورشة",
       "title": "طلب من الورشة",
-      "description": "اختر الفئة أولاً ثم المنتج، واملأ فقط الخيارات المخصصة لهذا المنتج قبل إرسال الطلب إلى الورشة.",
+      "description": "اختر الفئة ثم المنتج، وحدد العيار والتفاصيل قبل إرسال الطلب إلى الورشة.",
       "productSelectionTitle": "بيانات المرجع والمنتج",
       "productSelectionDescription": "استيراد البيانات الأساسية للمنتج مباشرة لتسهيل بناء أمر التشغيل.",
       "summaryTitle": "الملخص التنفيذي",
@@ -1545,7 +1545,11 @@
       "optional": "اختياري",
       "otherLanguages": "لغات أخرى",
       "otherLanguagesStatus": "تمت ترجمة {count} من {total} – اختياري",
-      "fallbackHint": "اللغات الفارغة تعرض على الموقع تلقائياً النص الذي كتبته في الأعلى."
+      "fallbackHint": "اللغات الفارغة تعرض على الموقع تلقائياً النص الذي كتبته في الأعلى.",
+      "autoTranslating": "جاري تحضير الترجمة إلى: {languages} …",
+      "autoTranslated": "تمت الترجمة إلى {count, plural, one {لغة واحدة} two {لغتين} few {# لغات} many {# لغة} other {# لغة}}. راجعها تحت «لغات أخرى».",
+      "autoTranslateOff": "الترجمة التلقائية متوقفة: أضف OPENAI_API_KEY في Vercel.",
+      "autoTranslateFailed": "لم تنجح الترجمة هذه المرة. اخرج من الحقل مجدداً لإعادة المحاولة."
     },
     "imageUploader": {
       "addPhotos": "إضافة صور",
@@ -1935,7 +1939,7 @@
       "previewGroup": "خيارات المنتج",
       "previewSku": "رقم المنتج",
       "previewValues": "القيم المحددة",
-      "productSectionDescription": "اختر التصنيف أولاً ثم حدد المنتج المرتبط به لإظهار خياراته فقط.",
+      "productSectionDescription": "اختر التصنيف أولاً ثم المنتج.",
       "summaryActionDescription": "راجع المعاينة ثم أنشئ طلب الورشة عند اكتمال البيانات.",
       "summaryActionTitle": "الإنشاء والمتابعة",
       "summaryDescription": "تتحدث بطاقة المعاينة فوراً مع تغيير المنتج أو تعبئة الخيارات.",
@@ -2498,6 +2502,50 @@
       "confirmPassword": "تأكيد كلمة المرور",
       "passwordSave": "تغيير كلمة المرور",
       "passwordMismatch": "كلمتا المرور غير متطابقتين."
+    },
+    "inquiryReply": {
+      "title": "الرد على الزبون",
+      "description": "يُرسل ردّك بالبريد الإلكتروني إلى {name} ويُحفظ مع الاستفسار.",
+      "to": "إلى:",
+      "about": "بخصوص:",
+      "subject": "الموضوع",
+      "message": "الرسالة",
+      "original": "عرض رسالة الزبون",
+      "attachments": "المرفقات",
+      "dropHint": "اسحب الملفات إلى هنا أو اضغط للاختيار (صور، PDF …)",
+      "removeFile": "إزالة {name}",
+      "limits": "حتى {count} ملفات، بحجم إجمالي {size}",
+      "cancel": "إلغاء",
+      "send": "إرسال الرد",
+      "sending": "جارٍ الإرسال …",
+      "sent": "تم إرسال الرد إلى {email}.",
+      "open": "رد",
+      "you": "الفريق",
+      "status": {
+        "pending": "قيد الانتظار",
+        "sent": "تم الإرسال",
+        "failed": "لم يصل",
+        "skipped": "لم يُرسل"
+      },
+      "errors": {
+        "MISSING_FIELDS": "يرجى كتابة الموضوع والرسالة.",
+        "FILES_TOO_LARGE": "حجم الملفات معاً كبير جداً (4 ميغابايت كحد أقصى).",
+        "TOO_MANY_FILES": "5 ملفات كحد أقصى في كل رد.",
+        "FILE_TYPE_NOT_ALLOWED": "لا يمكن إرسال هذا النوع من الملفات.",
+        "NO_CUSTOMER_EMAIL": "لا يوجد بريد إلكتروني لهذا الاستفسار.",
+        "INQUIRY_NOT_FOUND": "هذا الاستفسار لم يعد موجوداً.",
+        "UPLOAD_FAILED": "تعذّر رفع الملفات. حاول مرة أخرى.",
+        "smtp_not_configured": "إرسال البريد غير مُعدّ (SMTP).",
+        "generic": "تعذّر إرسال الرد. حاول مرة أخرى."
+      }
+    },
+    "liveNotifications": {
+      "open": "الإشعارات ({count} غير مقروءة)",
+      "title": "الإشعارات",
+      "markAll": "تعليم الكل كمقروء",
+      "empty": "لا توجد إشعارات بعد.",
+      "view": "فتح",
+      "dismiss": "إغلاق"
     }
   },
   "Tracking": {

@@ -10,6 +10,8 @@ import type { AdminUser } from "@/types/admin";
 
 import { AdminBrand } from "./AdminBrand";
 import { AdminLanguageSwitcher } from "./AdminLanguageSwitcher";
+import { AdminNotificationBell } from "./AdminNotificationBell";
+import type { AdminNotificationItem } from "./AdminNotificationsPanel";
 import {
   findActiveAdminNavItem,
   getAdminNavLabelKey,
@@ -19,10 +21,11 @@ import {
 type AdminHeaderProps = {
   currentUser: AdminUser;
   navCounts?: AdminNavCounts;
+  notifications?: AdminNotificationItem[];
   onOpenNav: () => void;
 };
 
-export function AdminHeader({ currentUser, onOpenNav }: AdminHeaderProps) {
+export function AdminHeader({ currentUser, notifications = [], onOpenNav }: AdminHeaderProps) {
   const pathname = usePathname() ?? "/admin";
   const locale = useLocale() as AppLocale;
   const t = useTranslations("Admin");
@@ -49,6 +52,7 @@ export function AdminHeader({ currentUser, onOpenNav }: AdminHeaderProps) {
         </p>
 
         <div className="ms-auto flex items-center gap-1.5">
+          <AdminNotificationBell locale={locale} notifications={notifications} />
           <AdminLanguageSwitcher className="hidden sm:block" />
           <Link
             href="/"
