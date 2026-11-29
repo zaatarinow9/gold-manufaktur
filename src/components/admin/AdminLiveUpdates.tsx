@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+import type { RealtimeChannel } from "@supabase/supabase-js";
+
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 /** Tables whose changes should show up in the dashboard without a reload. */
@@ -24,12 +26,23 @@ export function AdminLiveUpdates() {
       timer.current = setTimeout(() => router.refresh(), 500);
     };
 
-    const supabase = createSupabaseBrowserClient();
-    const channel = supabase.channel("admin-live-updates");
-    for (const table of watchedTables) {
-      channel.on("postgres_changes", { event: "*", schema: "public", table }, refreshSoon);
+    // Live updates are a convenience: if they cannot start, the dashboard keeps
+    // working with the fallback refresh below.
+    let supabase: ReturnType<typeof createSupabaseBrowserClient> = null;
+    let channel: RealtimeChannel | null = null;
+    try {
+      supabase = createSupabaseBrowserClient();
+      if (supabase) {
+        const liveChannel = supabase.channel("admin-live-updates");
+        for (const table of watchedTables) {
+          liveChannel.on("postgres_changes", { event: "*", schema: "public", table }, refreshSoon);
+        }
+        liveChannel.subscribe();
+        channel = liveChannel;
+      }
+    } catch (error) {
+      console.warn("[live updates] unavailable", error);
     }
-    channel.subscribe();
 
     const onVisible = () => {
       if (document.visibilityState === "visible") refreshSoon();
@@ -43,7 +56,7 @@ export function AdminLiveUpdates() {
       if (timer.current) clearTimeout(timer.current);
       clearInterval(fallback);
       document.removeEventListener("visibilitychange", onVisible);
-      void supabase.removeChannel(channel);
+      if (supabase && channel) void supabase.removeChannel(channel);
     };
   }, [router]);
 
